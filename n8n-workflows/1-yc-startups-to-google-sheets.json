@@ -1,6 +1,45 @@
 {
-  "name": "YC Startup Leads + Verified Emails to Google Sheets (Apify)",
+  "name": "Enrich Y Combinator Startups with Verified Emails, Lead Scoring, Google Sheets & Slack Alerts",
   "nodes": [
+    {
+      "parameters": {
+        "content": "## Stage 1: Schedule & Target Configuration\n\nRuns automatically every Monday at 9 AM.\nEdit the **Set Search Criteria** node to customize YC `batches` (e.g. `Fall 2026`, `Summer 2026`), `maxItems`, and hiring filters without touching raw JSON.",
+        "height": 220,
+        "width": 440,
+        "color": 4
+      },
+      "id": "sticky-stage-1",
+      "name": "Sticky Note - Stage 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [140, 20]
+    },
+    {
+      "parameters": {
+        "content": "## Stage 2: Apify Live Enrichment & DNS MX Gate\n\nCalls **YC Startup Leads & Company Intelligence Enricher** (`rahim_valiyev/yc-startup-leads-enricher`) via Apify API, then filters out any domain without active DNS MX mail servers (`mxValid = true`).\n\n**Credential Setup:**\nCreate an **HTTP Header Auth** credential with:\n- Name: `Authorization`\n- Value: `Bearer <YOUR_APIFY_TOKEN>`",
+        "height": 260,
+        "width": 460,
+        "color": 5
+      },
+      "id": "sticky-stage-2",
+      "name": "Sticky Note - Stage 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [620, 0]
+    },
+    {
+      "parameters": {
+        "content": "## Stage 3: B2B Lead Scoring, Google Sheets & Slack Routing\n\nScores every verified startup from **0–100** based on active hiring (`openJobsCount`), founder LinkedIn availability, corporate email provider (`Google Workspace` / `Microsoft 365`), and detected B2B tech stack.\n\n- **All qualified leads** -> Appended to Google Sheets.\n- **Hot leads (`leadScore >= 70`)** -> Instant Slack alert to your sales channel.",
+        "height": 260,
+        "width": 540,
+        "color": 6
+      },
+      "id": "sticky-stage-3",
+      "name": "Sticky Note - Stage 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [1120, 0]
+    },
     {
       "parameters": {
         "rule": {
@@ -17,40 +56,105 @@
       "name": "Every Monday 9 AM",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
-      "position": [240, 300]
+      "position": [180, 320]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cfg-batches",
+              "name": "batches",
+              "value": "={{ ['Fall 2026', 'Summer 2026'] }}",
+              "type": "array"
+            },
+            {
+              "id": "cfg-max",
+              "name": "maxItems",
+              "value": 25,
+              "type": "number"
+            },
+            {
+              "id": "cfg-hiring",
+              "name": "onlyHiring",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-criteria",
+      "name": "Set Search Criteria",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [400, 320]
     },
     {
       "parameters": {
         "method": "POST",
         "url": "https://api.apify.com/v2/acts/rahim_valiyev~yc-startup-leads-enricher/run-sync-get-dataset-items",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "Authorization",
-              "value": "Bearer YOUR_APIFY_TOKEN"
-            }
-          ]
-        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"batches\": [\"Fall 2026\", \"Summer 2026\"],\n  \"onlyHiring\": true,\n  \"onlyWithEmails\": true,\n  \"maxItems\": 25\n}",
+        "jsonBody": "={{ JSON.stringify({ batches: $json.batches, onlyHiring: $json.onlyHiring, onlyWithEmails: true, maxItems: $json.maxItems }) }}",
         "options": {
           "timeout": 120000
         }
       },
       "id": "apify-yc-run",
-      "name": "Enrich YC Startups (Apify)",
+      "name": "Fetch & Enrich YC Startups (Apify)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [500, 300]
+      "position": [660, 320]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "mx-valid-check",
+              "leftValue": "={{ $json.mxValid }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "filter-mx-valid",
+      "name": "Keep Only MX-Verified Domains",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [900, 320]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nreturn items.map((item) => {\n  const d = item.json;\n  let score = 30;\n  if (d.primaryEmail) score += 20;\n  if (d.emailProvider === 'Google Workspace' || d.emailProvider === 'Microsoft 365') score += 10;\n  if (d.isHiring) score += 15;\n  if ((d.openJobsCount || 0) >= 3) score += 10;\n  if (Array.isArray(d.founderLinkedIns) && d.founderLinkedIns.length > 0) score += 10;\n  if (Array.isArray(d.detectedTechStack) && d.detectedTechStack.length >= 2) score += 5;\n\n  return {\n    json: {\n      company: d.name,\n      batch: d.batch,\n      industry: d.industry,\n      leadScore: Math.min(100, score),\n      priority: score >= 70 ? 'HOT' : 'STANDARD',\n      primaryEmail: d.primaryEmail,\n      emailProvider: d.emailProvider,\n      openJobsCount: d.openJobsCount || 0,\n      founders: Array.isArray(d.founderNames) ? d.founderNames.join(', ') : '',\n      founderLinkedIns: Array.isArray(d.founderLinkedIns) ? d.founderLinkedIns.join(', ') : '',\n      techStack: Array.isArray(d.detectedTechStack) ? d.detectedTechStack.join(', ') : '',\n      website: d.website,\n      ycUrl: d.ycUrl\n    }\n  };\n});"
+      },
+      "id": "score-leads",
+      "name": "Calculate B2B Lead Score (0-100)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1140, 300]
     },
     {
       "parameters": {
         "operation": "append",
         "documentId": {
           "__rl": true,
-          "value": "YOUR_GOOGLE_SHEET_ID",
+          "value": "",
           "mode": "id"
         },
         "sheetName": {
@@ -61,13 +165,60 @@
         "columns": {
           "mappingMode": "autoMapInputData",
           "value": {}
-        }
+        },
+        "options": {}
       },
       "id": "google-sheets-append",
-      "name": "Save Leads to Google Sheets",
+      "name": "Save Qualified Leads to Google Sheets",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [780, 300]
+      "position": [1400, 240]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "hot-lead-check",
+              "leftValue": "={{ $json.leadScore }}",
+              "rightValue": 70,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "route-hot-leads",
+      "name": "Filter Hot Leads (Score >= 70)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1400, 440]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "",
+          "mode": "id"
+        },
+        "text": "=🔥 *Hot YC Startup Lead (Score {{ $json.leadScore }}/100)*\n• *Company:* {{ $json.company }} ({{ $json.batch }})\n• *Email:* {{ $json.primaryEmail }} ({{ $json.emailProvider }})\n• *Open Roles:* {{ $json.openJobsCount }}\n• *Founders:* {{ $json.founders }}\n• *Website:* {{ $json.website }}",
+        "otherOptions": {}
+      },
+      "id": "slack-hot-alert",
+      "name": "Send Hot Lead Alert to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [1660, 420]
     }
   ],
   "connections": {
@@ -75,18 +226,67 @@
       "main": [
         [
           {
-            "node": "Enrich YC Startups (Apify)",
+            "node": "Set Search Criteria",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Enrich YC Startups (Apify)": {
+    "Set Search Criteria": {
       "main": [
         [
           {
-            "node": "Save Leads to Google Sheets",
+            "node": "Fetch & Enrich YC Startups (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch & Enrich YC Startups (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Keep Only MX-Verified Domains",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep Only MX-Verified Domains": {
+      "main": [
+        [
+          {
+            "node": "Calculate B2B Lead Score (0-100)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate B2B Lead Score (0-100)": {
+      "main": [
+        [
+          {
+            "node": "Save Qualified Leads to Google Sheets",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Filter Hot Leads (Score >= 70)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Hot Leads (Score >= 70)": {
+      "main": [
+        [
+          {
+            "node": "Send Hot Lead Alert to Slack",
             "type": "main",
             "index": 0
           }

@@ -1,0 +1,27 @@
+name: 24/7 Cloud Portfolio Watchdog
+
+on:
+  schedule:
+    # Runs every 12 hours (06:00 UTC and 18:00 UTC) even when local laptop is off
+    - cron: '0 6,18 * * *'
+  workflow_dispatch:
+    inputs:
+      force_notify:
+        description: 'Always send Telegram summary even if all checks pass'
+        required: false
+        default: 'true'
+
+jobs:
+  watchdog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run 24/7 Cloud Portfolio Watchdog
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FORCE_NOTIFY: ${{ github.event.inputs.force_notify || 'false' }}
+        run: node scripts/cloud-watchdog.mjs

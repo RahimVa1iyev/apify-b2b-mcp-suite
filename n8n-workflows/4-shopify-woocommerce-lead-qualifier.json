@@ -1,0 +1,55 @@
+{
+  "name": "Shopify & WooCommerce DTC Store Leads Qualifier (Apify)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/rahim_valiyev~shopify-woocommerce-leads/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_APIFY_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"urls\": [\n    \"https://allbirds.com\",\n    \"https://brooklinen.com\",\n    \"https://beardbrand.com\",\n    \"https://nalgene.com\"\n  ],\n  \"platformFilter\": \"shopify_or_woocommerce\",\n  \"extractCatalogPricing\": true,\n  \"verifyMxRecords\": true,\n  \"minAvgPrice\": 20\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "apify-ecom-run",
+      "name": "Enrich Shopify & WooCommerce Stores (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [520, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Enrich Shopify & WooCommerce Stores (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "name": "B2B Domain List -> Verified MX Emails & Tech Stack (Apify)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/rahim_valiyev~b2b-site-analyzer/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_APIFY_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"urls\": [\n    \"https://apify.com\",\n    \"https://linear.app\",\n    \"https://posthog.com\",\n    \"https://cal.com\"\n  ],\n  \"verifyMxRecords\": true,\n  \"detectTechAndAts\": true,\n  \"onlyWithContacts\": true\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "apify-b2b-run",
+      "name": "Analyze B2B Websites (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.mxValid }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "filter-mx-valid",
+      "name": "Keep Only MX-Verified Leads",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [760, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Analyze B2B Websites (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze B2B Websites (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Keep Only MX-Verified Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

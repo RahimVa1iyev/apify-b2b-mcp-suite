@@ -1,0 +1,64 @@
+{
+  "name": "Daily ATS Hiring Signals (Greenhouse, Ashby, Lever) with Salary (Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "daily-trigger",
+      "name": "Every Day 9 AM",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/rahim_valiyev~ats-career-jobs-enricher/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_APIFY_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"targets\": [\"openai\", \"anthropic\", \"linear\", \"supabase\", \"stripe\", \"palantir\"],\n  \"titleKeywords\": [\"Engineer\", \"Account Executive\", \"Sales\"],\n  \"onlyWithSalary\": true,\n  \"postedWithinDays\": 7,\n  \"enrichCompanyContacts\": true,\n  \"maxTotalJobs\": 30\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "apify-ats-run",
+      "name": "Fetch Direct ATS Jobs (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [520, 300]
+    }
+  ],
+  "connections": {
+    "Every Day 9 AM": {
+      "main": [
+        [
+          {
+            "node": "Fetch Direct ATS Jobs (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

@@ -1,64 +1,335 @@
 {
-  "name": "Daily ATS Hiring Signals (Greenhouse, Ashby, Lever) with Salary (Apify)",
+  "name": "Daily ATS Hiring Signals Monitor: Greenhouse, Ashby & Lever Salary Jobs, Deduplication, Google Sheets, Gmail Drafts & Slack Digest",
   "nodes": [
+    {
+      "parameters": {
+        "content": "## Daily ATS Hiring Signals Monitor (Apify + Google Sheets + Slack + Gmail)\n\n### How it works\nEvery weekday at 9 AM, this workflow queries **ATS Jobs & Hiring Signals Scraper** on Apify (`rahim_valiyev/ats-career-jobs-enricher`) to pull first-party job postings with disclosed salaries directly from Greenhouse, Ashby, Lever, and SmartRecruiters boards (or 372+ built-in AI/YC/tech companies), with optional company email enrichment.\n\nIt validates the API response (alerting Slack on errors), merges with your `Tracked_Jobs` Google Sheet to remove already-seen `jobId` records, classifies hiring signals (`HIGH_COMP` vs `STANDARD`), upserts new roles into Google Sheets, compiles high-compensation roles into one Slack digest, and creates recruiter/sales Gmail drafts when a company contact email is available.\n\n### Setup\n1. **Apify Credential:** Create an **HTTP Header Auth** credential (`Authorization`: `Bearer <YOUR_APIFY_TOKEN>`) and attach it to *Fetch Live ATS Jobs (Apify)*.\n2. **Google Sheets:** Connect Google Sheets OAuth2 on both sheet nodes, select your spreadsheet, and create a tab named `Tracked_Jobs` with a `jobId` column.\n3. **Slack:** Connect Slack OAuth2 and select channels on both Slack nodes.\n4. **Gmail:** Connect Gmail OAuth2 on *Create Hiring-Intent Draft (Gmail)*.\n\n### Customization tips\nEdit **Set Hiring Signal Filters** to switch between specific `targets` or `includeBuiltInSeedBoards: true`, adjust `titleKeywords`, `postedWithinDays`, or `minHighCompUsd`.",
+        "height": 540,
+        "width": 440
+      },
+      "id": "sticky-main-overview",
+      "name": "Sticky Note - Main Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-380, 120]
+    },
+    {
+      "parameters": {
+        "content": "## 1. Schedule & Role Filters\nRuns every weekday morning and stores target boards, keywords, recency, and salary threshold in one easy-to-edit node.",
+        "height": 140,
+        "width": 420,
+        "color": 7
+      },
+      "id": "sticky-sec-1",
+      "name": "Sticky Note - Section 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [120, 140]
+    },
+    {
+      "parameters": {
+        "content": "## ⚠️ Apify API Token Required\nAttach an **HTTP Header Auth** credential (`Authorization: Bearer YOUR_TOKEN`) before running.",
+        "height": 120,
+        "width": 260,
+        "color": 3
+      },
+      "id": "sticky-warning-apify",
+      "name": "Sticky Note - Apify Warning",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [570, 160]
+    },
+    {
+      "parameters": {
+        "content": "## 2. API Guard & Job Deduplication\nCatches failed calls via Slack and waits via Merge for existing sheet rows so previously reported job IDs never alert twice.",
+        "height": 140,
+        "width": 540,
+        "color": 7
+      },
+      "id": "sticky-sec-2",
+      "name": "Sticky Note - Section 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [860, 140]
+    },
+    {
+      "parameters": {
+        "content": "## 3. Signal Classification & Delivery\nTags high-compensation or rapid-hiring roles, upserts into Google Sheets, posts one clean Slack digest, and drafts Gmail outreach.",
+        "height": 140,
+        "width": 760,
+        "color": 7
+      },
+      "id": "sticky-sec-3",
+      "name": "Sticky Note - Section 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [1440, 140]
+    },
     {
       "parameters": {
         "rule": {
           "interval": [
             {
-              "field": "days",
+              "field": "weeks",
+              "triggerAtDay": [1, 2, 3, 4, 5],
               "triggerAtHour": 9
             }
           ]
         }
       },
-      "id": "daily-trigger",
-      "name": "Every Day 9 AM",
+      "id": "weekday-trigger",
+      "name": "Every Weekday 9 AM",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
-      "position": [240, 300]
+      "position": [140, 380]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "ats-targets", "name": "targets", "value": "={{ ['anthropic', 'linear', 'supabase', 'apify', 'palantir'] }}", "type": "array" },
+            { "id": "ats-seed", "name": "includeBuiltInSeedBoards", "value": false, "type": "boolean" },
+            { "id": "ats-kw", "name": "titleKeywords", "value": "={{ ['Engineer', 'AI', 'Account Executive'] }}", "type": "array" },
+            { "id": "ats-days", "name": "postedWithinDays", "value": 7, "type": "number" },
+            { "id": "ats-max", "name": "maxTotalJobs", "value": 25, "type": "number" },
+            { "id": "ats-min-sal", "name": "minHighCompUsd", "value": 180000, "type": "number" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-ats-filters",
+      "name": "Set Hiring Signal Filters",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [360, 380]
     },
     {
       "parameters": {
         "method": "POST",
-        "url": "https://api.apify.com/v2/acts/rahim_valiyev~ats-career-jobs-enricher/run-sync-get-dataset-items",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
+        "url": "https://api.apify.com/v2/acts/rahim_valiyev~ats-career-jobs-enricher/run-sync-get-dataset-items?timeout=120&memory=512",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ targets: $json.targets, includeBuiltInSeedBoards: $json.includeBuiltInSeedBoards, titleKeywords: $json.titleKeywords, onlyWithSalary: true, postedWithinDays: $json.postedWithinDays, enrichCompanyContacts: true, maxJobsPerCompany: 5, maxTotalJobs: $json.maxTotalJobs }) }}",
+        "options": { "timeout": 130000 }
+      },
+      "id": "apify-ats-run",
+      "name": "Fetch Live ATS Jobs (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [600, 340],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": { "__rl": true, "value": "", "mode": "id" },
+        "sheetName": { "__rl": true, "value": "Tracked_Jobs", "mode": "name" },
+        "options": {}
+      },
+      "id": "read-tracked-jobs",
+      "name": "Read Tracked Jobs (Google Sheets)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [600, 620],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" },
+          "conditions": [
             {
-              "name": "Authorization",
-              "value": "Bearer YOUR_APIFY_TOKEN"
+              "id": "job-ok",
+              "leftValue": "={{ $json.jobId }}",
+              "rightValue": "",
+              "operator": { "type": "string", "operation": "notEmpty", "singleValue": true }
+            },
+            {
+              "id": "no-err",
+              "leftValue": "={{ $json.error }}",
+              "rightValue": "",
+              "operator": { "type": "string", "operation": "empty", "singleValue": true }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "check-ats-valid",
+      "name": "Check Apify Response Valid",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [860, 340]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": { "__rl": true, "value": "", "mode": "id" },
+        "text": "=🚨 *ATS Hiring Monitor Error*\nApify returned an error or empty payload:\n`{{ JSON.stringify($json.error || $json).slice(0, 500) }}`",
+        "otherOptions": {}
+      },
+      "id": "slack-error-alert",
+      "name": "Send Pipeline Error Alert (Slack)",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [1120, 580]
+    },
+    {
+      "parameters": {
+        "mode": "chooseBranch",
+        "useDataOfInput": 1
+      },
+      "id": "merge-wait-jobs",
+      "name": "Wait for Tracked Sheet (Merge)",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [1120, 340]
+    },
+    {
+      "parameters": {
+        "jsCode": "const seen = new Set();\ntry {\n  for (const row of $('Read Tracked Jobs (Google Sheets)').all()) {\n    const id = String(row.json?.jobId || '').trim();\n    if (id) seen.add(id);\n  }\n} catch {}\n\nconst fresh = [];\nfor (const item of $input.all()) {\n  const id = String(item.json?.jobId || '').trim();\n  if (!id || seen.has(id)) continue;\n  seen.add(id);\n  fresh.push({ json: item.json });\n}\nreturn fresh;"
+      },
+      "id": "dedupe-jobs",
+      "name": "Remove Already-Tracked Job IDs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1340, 340]
+    },
+    {
+      "parameters": {
+        "jsCode": "const minHigh = Number($('Set Hiring Signal Filters').first().json?.minHighCompUsd ?? 180000);\nreturn $input.all().map((item) => {\n  const j = item.json;\n  const maxSal = Number(j.salaryMax || j.salaryMin || 0);\n  const isHighComp = maxSal >= minHigh || Number(j.companyTotalOpenJobs || 0) >= 15;\n  const hasContact = Boolean(j.companyPrimaryEmail && j.companyMxValid);\n  const routeKey = isHighComp ? 'HIGH_COMP' : hasContact ? 'OUTREACH_DRAFT' : 'LOG_ONLY';\n  return {\n    json: {\n      jobId: j.jobId,\n      company: j.company,\n      title: j.title,\n      atsProvider: j.atsProvider,\n      salarySummary: j.salarySummary || 'Disclosed',\n      salaryMax: maxSal,\n      location: j.location,\n      workplaceType: j.workplaceType || (j.isRemote ? 'Remote' : 'On-site'),\n      experienceLevel: j.experienceLevel || '',\n      daysSincePosted: j.daysSincePosted ?? '',\n      companyTotalOpenJobs: j.companyTotalOpenJobs || 0,\n      companyPrimaryEmail: j.companyPrimaryEmail || '',\n      companyEmailProvider: j.companyEmailProvider || '',\n      jobUrl: j.jobUrl,\n      routeKey,\n      emailSubject: `Re: ${j.company} hiring ${j.title}`,\n      emailBody: `Hi ${j.company} team,\\n\\nSaw you recently opened ${j.title} (${j.salarySummary || 'competitive band'}) alongside ${j.companyTotalOpenJobs || 'several'} active roles.\\n\\nHappy to share vetted candidates or workflow ideas — open to a quick chat?\\n\\nBest,`,\n      trackedAt: new Date().toISOString().slice(0, 10)\n    }\n  };\n});"
+      },
+      "id": "classify-signal",
+      "name": "Classify Hiring Signal & Outreach",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1580, 340]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": { "__rl": true, "value": "", "mode": "id" },
+        "sheetName": { "__rl": true, "value": "Tracked_Jobs", "mode": "name" },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "matchingColumns": ["jobId"],
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "upsert-tracked-jobs",
+      "name": "Upsert New Jobs (Google Sheets)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [1840, 220]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" },
+                "conditions": [
+                  { "id": "sig-high", "leftValue": "={{ $json.routeKey }}", "rightValue": "HIGH_COMP", "operator": { "type": "string", "operation": "equals" } }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "HIGH_COMP"
+            },
+            {
+              "conditions": {
+                "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" },
+                "conditions": [
+                  { "id": "sig-draft", "leftValue": "={{ $json.routeKey }}", "rightValue": "OUTREACH_DRAFT", "operator": { "type": "string", "operation": "equals" } }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "OUTREACH_DRAFT"
             }
           ]
         },
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "{\n  \"targets\": [\"openai\", \"anthropic\", \"linear\", \"supabase\", \"stripe\", \"palantir\"],\n  \"titleKeywords\": [\"Engineer\", \"Account Executive\", \"Sales\"],\n  \"onlyWithSalary\": true,\n  \"postedWithinDays\": 7,\n  \"enrichCompanyContacts\": true,\n  \"maxTotalJobs\": 30\n}",
-        "options": {
-          "timeout": 120000
-        }
+        "options": {}
       },
-      "id": "apify-ats-run",
-      "name": "Fetch Direct ATS Jobs (Apify)",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [520, 300]
+      "id": "route-signal-switch",
+      "name": "Route by Hiring Signal",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [1840, 420]
+    },
+    {
+      "parameters": {
+        "jsCode": "const roles = $input.all().map((i) => i.json).sort((a, b) => (b.salaryMax || 0) - (a.salaryMax || 0));\nif (roles.length === 0) return [];\nconst lines = roles.slice(0, 15).map((r, idx) => `${idx + 1}. *${r.company}* — *${r.title}* (${r.workplaceType})\\n   💵 ${r.salarySummary} | 🏢 ${r.companyTotalOpenJobs} open roles | 🔗 ${r.jobUrl}`);\nreturn [{ json: { digestText: `🚀 *Daily High-Signal ATS Hiring Digest (${roles.length} new roles)*\\n\\n${lines.join('\\n\\n')}` } }];"
+      },
+      "id": "compile-ats-digest",
+      "name": "Compile Hiring Signal Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [2100, 340]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": { "__rl": true, "value": "", "mode": "id" },
+        "text": "={{ $json.digestText }}",
+        "otherOptions": {}
+      },
+      "id": "send-ats-slack",
+      "name": "Send Hiring Digest (Slack)",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [2340, 340]
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "operation": "create",
+        "subject": "={{ $json.emailSubject }}",
+        "message": "={{ $json.emailBody }}",
+        "options": { "sendTo": "={{ $json.companyPrimaryEmail }}" }
+      },
+      "id": "create-ats-draft",
+      "name": "Create Hiring-Intent Draft (Gmail)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [2100, 520]
     }
   ],
   "connections": {
-    "Every Day 9 AM": {
+    "Every Weekday 9 AM": { "main": [[{ "node": "Set Hiring Signal Filters", "type": "main", "index": 0 }]] },
+    "Set Hiring Signal Filters": {
+      "main": [[
+        { "node": "Fetch Live ATS Jobs (Apify)", "type": "main", "index": 0 },
+        { "node": "Read Tracked Jobs (Google Sheets)", "type": "main", "index": 0 }
+      ]]
+    },
+    "Fetch Live ATS Jobs (Apify)": { "main": [[{ "node": "Check Apify Response Valid", "type": "main", "index": 0 }]] },
+    "Check Apify Response Valid": {
       "main": [
-        [
-          {
-            "node": "Fetch Direct ATS Jobs (Apify)",
-            "type": "main",
-            "index": 0
-          }
-        ]
+        [{ "node": "Wait for Tracked Sheet (Merge)", "type": "main", "index": 0 }],
+        [{ "node": "Send Pipeline Error Alert (Slack)", "type": "main", "index": 0 }]
       ]
-    }
+    },
+    "Read Tracked Jobs (Google Sheets)": { "main": [[{ "node": "Wait for Tracked Sheet (Merge)", "type": "main", "index": 1 }]] },
+    "Wait for Tracked Sheet (Merge)": { "main": [[{ "node": "Remove Already-Tracked Job IDs", "type": "main", "index": 0 }]] },
+    "Remove Already-Tracked Job IDs": { "main": [[{ "node": "Classify Hiring Signal & Outreach", "type": "main", "index": 0 }]] },
+    "Classify Hiring Signal & Outreach": {
+      "main": [[
+        { "node": "Upsert New Jobs (Google Sheets)", "type": "main", "index": 0 },
+        { "node": "Route by Hiring Signal", "type": "main", "index": 0 }
+      ]]
+    },
+    "Route by Hiring Signal": {
+      "main": [
+        [{ "node": "Compile Hiring Signal Digest", "type": "main", "index": 0 }],
+        [{ "node": "Create Hiring-Intent Draft (Gmail)", "type": "main", "index": 0 }]
+      ]
+    },
+    "Compile Hiring Signal Digest": { "main": [[{ "node": "Send Hiring Digest (Slack)", "type": "main", "index": 0 }]] }
   },
-  "settings": {
-    "executionOrder": "v1"
-  }
+  "settings": { "executionOrder": "v1" }
 }

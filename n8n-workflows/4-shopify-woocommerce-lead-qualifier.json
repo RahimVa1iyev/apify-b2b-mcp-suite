@@ -1,55 +1,367 @@
 {
-  "name": "Shopify & WooCommerce DTC Store Leads Qualifier (Apify)",
+  "name": "Shopify & WooCommerce DTC Store Qualifier: Apify App Stack & Pricing Enrichment, Deduplication, Google Sheets, Gmail Drafts & Slack Digest",
   "nodes": [
     {
-      "parameters": {},
-      "id": "manual-trigger",
-      "name": "Manual Trigger",
-      "type": "n8n-nodes-base.manualTrigger",
+      "parameters": {
+        "content": "## Shopify & WooCommerce DTC Store Qualifier (Apify + Google Sheets + Slack + Gmail)\n\n### How it works\nEvery Wednesday at 9 AM, this workflow discovers or enriches live Shopify and WooCommerce stores via **Shopify & WooCommerce Store Leads Enricher** on Apify (`rahim_valiyev/shopify-woocommerce-leads`), extracting policy/contact emails, DNS MX records, 55+ installed apps and ad pixels, TikTok/Instagram links, and live catalog pricing.\n\nIt validates the API response (alerting Slack on failures), merges with your existing `Qualified_Stores` Google Sheet to deduplicate previously stored domains, and separates stores without verified emails into `Social_Outreach` (Instagram/TikTok DM queue). Email-verified stores are scored `0–100`, upserted into `Qualified_Stores`, and routed by tier: **HOT** stores post to one weekly Slack digest while **WARM** stores generate review-ready Gmail agency pitch drafts.\n\n### Setup\n1. **Apify Credential:** Create an **HTTP Header Auth** credential (`Authorization`: `Bearer <YOUR_APIFY_TOKEN>`) and attach it to *Enrich Shopify & WooCommerce Stores (Apify)*.\n2. **Google Sheets:** Connect Google Sheets OAuth2 on all three sheet nodes, select your spreadsheet, and create tabs named `Qualified_Stores` and `Social_Outreach`.\n3. **Slack:** Connect Slack OAuth2 and choose channels on both Slack nodes.\n4. **Gmail:** Connect Gmail OAuth2 on *Create Agency Pitch Draft (Gmail)*.\n\n### Customization tips\nEdit **Set DTC Target Criteria** to target specific `niches`, `requiredApps` (e.g. `Meta Pixel`), `excludeApps` (e.g. `Klaviyo` for displacement campaigns), or `minAvgPrice`.",
+        "height": 540,
+        "width": 440
+      },
+      "id": "sticky-main-overview",
+      "name": "Sticky Note - Main Overview",
+      "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
-      "position": [240, 300]
+      "position": [-380, 120]
+    },
+    {
+      "parameters": {
+        "content": "## 1. Schedule & Niche Criteria\nConfigures target DTC niches, ad pixel filters, competitor exclusions, and average product price floors in one node.",
+        "height": 140,
+        "width": 420,
+        "color": 7
+      },
+      "id": "sticky-sec-1",
+      "name": "Sticky Note - Section 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [120, 140]
+    },
+    {
+      "parameters": {
+        "content": "## ⚠️ Apify API Token Required\nAttach an **HTTP Header Auth** credential (`Authorization: Bearer YOUR_TOKEN`) before testing.",
+        "height": 120,
+        "width": 260,
+        "color": 3
+      },
+      "id": "sticky-warning-apify",
+      "name": "Sticky Note - Apify Warning",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [570, 160]
+    },
+    {
+      "parameters": {
+        "content": "## 2. API Guard & Store Deduplication\nAlerts Slack on API failures and joins via Merge with previously qualified domains before running downstream outreach.",
+        "height": 140,
+        "width": 540,
+        "color": 7
+      },
+      "id": "sticky-sec-2",
+      "name": "Sticky Note - Section 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [860, 140]
+    },
+    {
+      "parameters": {
+        "content": "## 3. Email Gate, DTC Scoring & Delivery\nRoutes social-only brands to Instagram/TikTok queue, scores email-verified stores 0–100, upserts Sheets, drafts Gmail pitches, and posts one Slack digest.",
+        "height": 140,
+        "width": 860,
+        "color": 7
+      },
+      "id": "sticky-sec-3",
+      "name": "Sticky Note - Section 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [1440, 140]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [3],
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "wednesday-trigger",
+      "name": "Every Wednesday 9 AM",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [140, 380]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "dtc-niches", "name": "niches", "value": "={{ ['beauty', 'coffee_drinks'] }}", "type": "array" },
+            { "id": "dtc-platform", "name": "platformFilter", "value": "shopify_or_woocommerce", "type": "string" },
+            { "id": "dtc-req", "name": "requiredApps", "value": "={{ ['Meta Pixel'] }}", "type": "array" },
+            { "id": "dtc-exc", "name": "excludeApps", "value": "={{ [] }}", "type": "array" },
+            { "id": "dtc-min-price", "name": "minAvgPrice", "value": 30, "type": "number" },
+            { "id": "dtc-max", "name": "maxStores", "value": 20, "type": "number" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-dtc-criteria",
+      "name": "Set DTC Target Criteria",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [360, 380]
     },
     {
       "parameters": {
         "method": "POST",
-        "url": "https://api.apify.com/v2/acts/rahim_valiyev~shopify-woocommerce-leads/run-sync-get-dataset-items",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "Authorization",
-              "value": "Bearer YOUR_APIFY_TOKEN"
-            }
-          ]
-        },
+        "url": "https://api.apify.com/v2/acts/rahim_valiyev~shopify-woocommerce-leads/run-sync-get-dataset-items?timeout=120&memory=512",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"urls\": [\n    \"https://allbirds.com\",\n    \"https://brooklinen.com\",\n    \"https://beardbrand.com\",\n    \"https://nalgene.com\"\n  ],\n  \"platformFilter\": \"shopify_or_woocommerce\",\n  \"extractCatalogPricing\": true,\n  \"verifyMxRecords\": true,\n  \"minAvgPrice\": 20\n}",
-        "options": {
-          "timeout": 120000
-        }
+        "jsonBody": "={{ JSON.stringify({ niches: $json.niches, platformFilter: $json.platformFilter, requiredApps: $json.requiredApps, excludeApps: $json.excludeApps, minAvgPrice: $json.minAvgPrice, extractCatalogPricing: true, verifyMxRecords: true, maxStores: $json.maxStores }) }}",
+        "options": { "timeout": 130000 }
       },
       "id": "apify-ecom-run",
       "name": "Enrich Shopify & WooCommerce Stores (Apify)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [520, 300]
+      "position": [600, 340],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": { "__rl": true, "value": "", "mode": "id" },
+        "sheetName": { "__rl": true, "value": "Qualified_Stores", "mode": "name" },
+        "options": {}
+      },
+      "id": "read-existing-stores",
+      "name": "Read Existing Stores (Google Sheets)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [600, 620],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" },
+          "conditions": [
+            { "id": "store-ok", "leftValue": "={{ $json.domain }}", "rightValue": "", "operator": { "type": "string", "operation": "notEmpty", "singleValue": true } },
+            { "id": "store-no-err", "leftValue": "={{ $json.error }}", "rightValue": "", "operator": { "type": "string", "operation": "empty", "singleValue": true } }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "check-ecom-valid",
+      "name": "Check Apify Response Valid",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [860, 340]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": { "__rl": true, "value": "", "mode": "id" },
+        "text": "=🚨 *DTC Store Qualifier Error*\nApify returned an error or empty payload:\n`{{ JSON.stringify($json.error || $json).slice(0, 500) }}`",
+        "otherOptions": {}
+      },
+      "id": "slack-error-alert",
+      "name": "Send Pipeline Error Alert (Slack)",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [1120, 580]
+    },
+    {
+      "parameters": {
+        "mode": "chooseBranch",
+        "useDataOfInput": 1
+      },
+      "id": "merge-wait-stores",
+      "name": "Wait for Existing Stores (Merge)",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [1120, 340]
+    },
+    {
+      "parameters": {
+        "jsCode": "const seen = new Set();\ntry {\n  for (const row of $('Read Existing Stores (Google Sheets)').all()) {\n    const dom = String(row.json?.domain || '').trim().toLowerCase();\n    if (dom) seen.add(dom);\n  }\n} catch {}\n\nconst fresh = [];\nfor (const item of $input.all()) {\n  const dom = String(item.json?.domain || '').trim().toLowerCase();\n  if (!dom || seen.has(dom)) continue;\n  seen.add(dom);\n  fresh.push({ json: item.json });\n}\nreturn fresh;"
+      },
+      "id": "dedupe-stores",
+      "name": "Remove Already-Saved Stores",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1340, 340]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" },
+          "conditions": [
+            { "id": "has-email", "leftValue": "={{ $json.primaryEmail }}", "rightValue": "", "operator": { "type": "string", "operation": "notEmpty", "singleValue": true } },
+            { "id": "has-mx", "leftValue": "={{ $json.mxValid }}", "rightValue": true, "operator": { "type": "boolean", "operation": "true", "singleValue": true } }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "check-merchant-email",
+      "name": "Has Verified Merchant Email?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1560, 340]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": { "__rl": true, "value": "", "mode": "id" },
+        "sheetName": { "__rl": true, "value": "Social_Outreach", "mode": "name" },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "matchingColumns": ["domain"],
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "save-social-outreach",
+      "name": "Save Social-Only Stores (Google Sheets)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [1800, 580]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map((item) => {\n  const s = item.json;\n  const pixels = Array.isArray(s.adPixels) ? s.adPixels : [];\n  const emailApps = Array.isArray(s.emailSmsApps) ? s.emailSmsApps : [];\n  const avgPrice = Number(s.avgProductPrice || 0);\n\n  let score = 35;\n  if (s.isShopifyPlus) score += 15;\n  if (pixels.includes('Meta Pixel')) score += 15;\n  if (pixels.includes('TikTok Pixel')) score += 10;\n  if (avgPrice >= 60) score += 10;\n  if (s.emailProvider === 'Google Workspace' || s.emailProvider === 'Microsoft 365') score += 10;\n  if (s.instagramUrl || s.tiktokUrl) score += 5;\n\n  const finalScore = Math.min(100, score);\n  const priority = finalScore >= 75 ? 'HOT' : finalScore >= 55 ? 'WARM' : 'STANDARD';\n  const pitchAngle = !emailApps.includes('Klaviyo')\n    ? `Running paid ads (${pixels.slice(0, 2).join(', ') || 'paid traffic'}) without Klaviyo detected — high retention upside.`\n    : `Active ${s.platform} DTC brand (avg price ${avgPrice || 'n/a'} ${s.currency || ''}) running ${emailApps.slice(0, 2).join(', ')}.`;\n\n  return {\n    json: {\n      domain: s.domain,\n      storeName: s.storeName || s.domain,\n      platform: s.platform,\n      isShopifyPlus: Boolean(s.isShopifyPlus),\n      storeScore: finalScore,\n      priority,\n      primaryEmail: s.primaryEmail,\n      emailProvider: s.emailProvider || 'Unknown',\n      avgProductPrice: avgPrice || '',\n      currency: s.currency || '',\n      emailSmsApps: emailApps.join(', '),\n      adPixels: pixels.join(', '),\n      reviewApp: s.reviewApp || '',\n      helpdeskApp: s.helpdeskApp || '',\n      instagramUrl: s.instagramUrl || '',\n      tiktokUrl: s.tiktokUrl || '',\n      pitchAngle,\n      emailSubject: `Quick retention idea for ${s.storeName || s.domain}`,\n      emailBody: `Hi ${s.storeName || s.domain} team,\\n\\n${pitchAngle}\\n\\nWould love to share a quick 2-minute teardown tailored to your storefront. Open to a look?\\n\\nBest,`,\n      qualifiedAt: new Date().toISOString().slice(0, 10)\n    }\n  };\n});"
+      },
+      "id": "score-dtc-stores",
+      "name": "Score DTC Stores & Pitch Angle",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1800, 300]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": { "__rl": true, "value": "", "mode": "id" },
+        "sheetName": { "__rl": true, "value": "Qualified_Stores", "mode": "name" },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "matchingColumns": ["domain"],
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "upsert-qualified-stores",
+      "name": "Upsert Qualified Stores (Google Sheets)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [2060, 220]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" },
+                "conditions": [
+                  { "id": "dtc-hot", "leftValue": "={{ $json.priority }}", "rightValue": "HOT", "operator": { "type": "string", "operation": "equals" } }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "HOT"
+            },
+            {
+              "conditions": {
+                "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" },
+                "conditions": [
+                  { "id": "dtc-warm", "leftValue": "={{ $json.priority }}", "rightValue": "WARM", "operator": { "type": "string", "operation": "equals" } }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "WARM"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "route-dtc-tier",
+      "name": "Route by Store Tier",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [2060, 400]
+    },
+    {
+      "parameters": {
+        "jsCode": "const hot = $input.all().map((i) => i.json).sort((a, b) => b.storeScore - a.storeScore);\nif (hot.length === 0) return [];\nconst lines = hot.slice(0, 15).map((s, idx) => `${idx + 1}. *${s.storeName}* (${s.platform}) — *${s.storeScore}/100*\\n   📧 ${s.primaryEmail} | Avg Price: ${s.avgProductPrice || 'n/a'} ${s.currency} | Pixels: ${s.adPixels || 'n/a'}\\n   💡 _${s.pitchAngle}_`);\nreturn [{ json: { digestText: `🛍️ *Weekly Hot DTC Store Leads (${hot.length})*\\n\\n${lines.join('\\n\\n')}` } }];"
+      },
+      "id": "compile-dtc-digest",
+      "name": "Compile DTC Leads Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [2320, 320]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": { "__rl": true, "value": "", "mode": "id" },
+        "text": "={{ $json.digestText }}",
+        "otherOptions": {}
+      },
+      "id": "send-dtc-slack",
+      "name": "Send DTC Digest (Slack)",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [2560, 320]
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "operation": "create",
+        "subject": "={{ $json.emailSubject }}",
+        "message": "={{ $json.emailBody }}",
+        "options": { "sendTo": "={{ $json.primaryEmail }}" }
+      },
+      "id": "create-dtc-draft",
+      "name": "Create Agency Pitch Draft (Gmail)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [2320, 500]
     }
   ],
   "connections": {
-    "Manual Trigger": {
+    "Every Wednesday 9 AM": { "main": [[{ "node": "Set DTC Target Criteria", "type": "main", "index": 0 }]] },
+    "Set DTC Target Criteria": {
+      "main": [[
+        { "node": "Enrich Shopify & WooCommerce Stores (Apify)", "type": "main", "index": 0 },
+        { "node": "Read Existing Stores (Google Sheets)", "type": "main", "index": 0 }
+      ]]
+    },
+    "Enrich Shopify & WooCommerce Stores (Apify)": { "main": [[{ "node": "Check Apify Response Valid", "type": "main", "index": 0 }]] },
+    "Check Apify Response Valid": {
       "main": [
-        [
-          {
-            "node": "Enrich Shopify & WooCommerce Stores (Apify)",
-            "type": "main",
-            "index": 0
-          }
-        ]
+        [{ "node": "Wait for Existing Stores (Merge)", "type": "main", "index": 0 }],
+        [{ "node": "Send Pipeline Error Alert (Slack)", "type": "main", "index": 0 }]
       ]
-    }
+    },
+    "Read Existing Stores (Google Sheets)": { "main": [[{ "node": "Wait for Existing Stores (Merge)", "type": "main", "index": 1 }]] },
+    "Wait for Existing Stores (Merge)": { "main": [[{ "node": "Remove Already-Saved Stores", "type": "main", "index": 0 }]] },
+    "Remove Already-Saved Stores": { "main": [[{ "node": "Has Verified Merchant Email?", "type": "main", "index": 0 }]] },
+    "Has Verified Merchant Email?": {
+      "main": [
+        [{ "node": "Score DTC Stores & Pitch Angle", "type": "main", "index": 0 }],
+        [{ "node": "Save Social-Only Stores (Google Sheets)", "type": "main", "index": 0 }]
+      ]
+    },
+    "Score DTC Stores & Pitch Angle": {
+      "main": [[
+        { "node": "Upsert Qualified Stores (Google Sheets)", "type": "main", "index": 0 },
+        { "node": "Route by Store Tier", "type": "main", "index": 0 }
+      ]]
+    },
+    "Route by Store Tier": {
+      "main": [
+        [{ "node": "Compile DTC Leads Digest", "type": "main", "index": 0 }],
+        [{ "node": "Create Agency Pitch Draft (Gmail)", "type": "main", "index": 0 }]
+      ]
+    },
+    "Compile DTC Leads Digest": { "main": [[{ "node": "Send DTC Digest (Slack)", "type": "main", "index": 0 }]] }
   },
-  "settings": {
-    "executionOrder": "v1"
-  }
+  "settings": { "executionOrder": "v1" }
 }

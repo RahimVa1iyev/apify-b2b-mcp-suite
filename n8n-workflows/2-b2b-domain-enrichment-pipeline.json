@@ -1,83 +1,381 @@
 {
-  "name": "B2B Domain List -> Verified MX Emails & Tech Stack (Apify)",
+  "name": "B2B Domain Enrichment Pipeline: Apify Contact, DNS MX & Tech Stack Scoring, Google Sheets, Gmail Drafts & Slack Digest",
   "nodes": [
     {
-      "parameters": {},
-      "id": "manual-trigger",
-      "name": "Manual Trigger",
-      "type": "n8n-nodes-base.manualTrigger",
+      "parameters": {
+        "content": "## B2B Domain Enrichment Pipeline (Apify + Google Sheets + Slack + Gmail)\n\n### How it works\nEvery Tuesday at 9 AM, this workflow reads raw company domains from your `Input_Domains` Google Sheet tab, batches them, and calls **B2B Website Contact, MX Email & Tech Stack Extractor** on Apify (`rahim_valiyev/b2b-site-analyzer`) to extract ranked business emails, DNS MX mail providers, 40+ B2B technologies, pricing/booking signals, and live ATS open job counts.\n\nIt validates the API response (alerting Slack on errors) and splits reachable companies by contact & MX validity. Accounts missing valid email/MX go to `Manual_Research`. Verified B2B accounts are scored `0–100`, upserted into `Enriched_Accounts`, and routed by priority: **HOT** accounts compile into one weekly Slack digest, while **WARM** accounts generate personalized Gmail drafts.\n\n### Setup\n1. **Apify Credential:** Create an **HTTP Header Auth** credential (`Authorization`: `Bearer <YOUR_APIFY_TOKEN>`) and attach it to *Analyze B2B Websites (Apify)*.\n2. **Google Sheets:** Connect Google Sheets OAuth2 on all three sheet nodes, select your spreadsheet, and create tabs named `Input_Domains` (with a `domain` column), `Enriched_Accounts`, and `Manual_Research`.\n3. **Slack:** Connect Slack OAuth2 and select channels on both Slack alert nodes.\n4. **Gmail:** Connect Gmail OAuth2 on *Create Intro Email Draft (Gmail)*.\n\n### Customization tips\nAdjust scoring weights inside **Score Accounts & Buying Signals** or change `maxSubpagesPerSite` and `onlyWithContacts` in *Batch Domains Into Array*.",
+        "height": 540,
+        "width": 440
+      },
+      "id": "sticky-main-overview",
+      "name": "Sticky Note - Main Overview",
+      "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
-      "position": [240, 300]
+      "position": [-380, 120]
+    },
+    {
+      "parameters": {
+        "content": "## 1. Load & Batch Domains\nReads prospect domains from Google Sheets and groups them into a clean deduplicated array for a single fast Apify run.",
+        "height": 140,
+        "width": 620,
+        "color": 7
+      },
+      "id": "sticky-sec-1",
+      "name": "Sticky Note - Section 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [120, 140]
+    },
+    {
+      "parameters": {
+        "content": "## ⚠️ Apify API Token Required\nAttach an **HTTP Header Auth** credential (`Authorization: Bearer YOUR_TOKEN`) before testing.",
+        "height": 120,
+        "width": 260,
+        "color": 3
+      },
+      "id": "sticky-warning-apify",
+      "name": "Sticky Note - Apify Warning",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [780, 160]
+    },
+    {
+      "parameters": {
+        "content": "## 2. API Guard & MX Gate\nAlerts Slack if the API call fails and separates verified email domains from accounts needing manual LinkedIn research.",
+        "height": 140,
+        "width": 520,
+        "color": 7
+      },
+      "id": "sticky-sec-2",
+      "name": "Sticky Note - Section 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [1080, 140]
+    },
+    {
+      "parameters": {
+        "content": "## 3. Account Scoring & Routing\nScores accounts 0–100 using hiring velocity, pricing/demo signals, and tech stack; upserts CRM rows, drafts Gmail intros, and sends one Slack digest.",
+        "height": 140,
+        "width": 740,
+        "color": 7
+      },
+      "id": "sticky-sec-3",
+      "name": "Sticky Note - Section 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [1640, 140]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [2],
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Every Tuesday 9 AM",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [140, 380]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": { "__rl": true, "value": "", "mode": "id" },
+        "sheetName": { "__rl": true, "value": "Input_Domains", "mode": "name" },
+        "options": {}
+      },
+      "id": "read-input-domains",
+      "name": "Read Input Domains (Google Sheets)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [360, 380]
+    },
+    {
+      "parameters": {
+        "jsCode": "const domains = [];\nconst seen = new Set();\nfor (const item of $input.all()) {\n  const raw = String(item.json?.domain || item.json?.url || item.json?.website || '').trim();\n  if (!raw || seen.has(raw.toLowerCase())) continue;\n  seen.add(raw.toLowerCase());\n  domains.push(raw);\n}\nreturn [{ json: { urls: domains.slice(0, 100), count: domains.length } }];"
+      },
+      "id": "batch-domains",
+      "name": "Batch Domains Into Array",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [580, 380]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" },
+          "conditions": [
+            {
+              "id": "has-domains",
+              "leftValue": "={{ $json.count }}",
+              "rightValue": 0,
+              "operator": { "type": "number", "operation": "gt" }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "check-domains-exist",
+      "name": "Has Domains To Enrich?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [800, 380]
     },
     {
       "parameters": {
         "method": "POST",
-        "url": "https://api.apify.com/v2/acts/rahim_valiyev~b2b-site-analyzer/run-sync-get-dataset-items",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "Authorization",
-              "value": "Bearer YOUR_APIFY_TOKEN"
-            }
-          ]
-        },
+        "url": "https://api.apify.com/v2/acts/rahim_valiyev~b2b-site-analyzer/run-sync-get-dataset-items?timeout=120&memory=512",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"urls\": [\n    \"https://apify.com\",\n    \"https://linear.app\",\n    \"https://posthog.com\",\n    \"https://cal.com\"\n  ],\n  \"verifyMxRecords\": true,\n  \"detectTechAndAts\": true,\n  \"onlyWithContacts\": true\n}",
-        "options": {
-          "timeout": 120000
-        }
+        "jsonBody": "={{ JSON.stringify({ urls: $json.urls, maxSubpagesPerSite: 4, verifyMxRecords: true, detectTechAndAts: true, deduplicateDomains: true }) }}",
+        "options": { "timeout": 130000 }
       },
       "id": "apify-b2b-run",
       "name": "Analyze B2B Websites (Apify)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [500, 300]
+      "position": [1040, 340],
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
         "conditions": {
-          "boolean": [
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" },
+          "conditions": [
             {
-              "value1": "={{ $json.mxValid }}",
-              "value2": true
+              "id": "b2b-ok-domain",
+              "leftValue": "={{ $json.domain }}",
+              "rightValue": "",
+              "operator": { "type": "string", "operation": "notEmpty", "singleValue": true }
+            },
+            {
+              "id": "b2b-no-err",
+              "leftValue": "={{ $json.error }}",
+              "rightValue": "",
+              "operator": { "type": "string", "operation": "empty", "singleValue": true }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "check-apify-response",
+      "name": "Check Apify Response Valid",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1260, 340]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": { "__rl": true, "value": "", "mode": "id" },
+        "text": "=🚨 *B2B Enrichment Pipeline Error*\nApify returned an error or empty payload:\n`{{ JSON.stringify($json.error || $json).slice(0, 500) }}`",
+        "otherOptions": {}
+      },
+      "id": "slack-error-alert",
+      "name": "Send Pipeline Error Alert (Slack)",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [1480, 580]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" },
+          "conditions": [
+            {
+              "id": "mx-ok",
+              "leftValue": "={{ $json.mxValid }}",
+              "rightValue": true,
+              "operator": { "type": "boolean", "operation": "true", "singleValue": true }
+            },
+            {
+              "id": "email-ok",
+              "leftValue": "={{ $json.primaryEmail }}",
+              "rightValue": "",
+              "operator": { "type": "string", "operation": "notEmpty", "singleValue": true }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "filter-mx-email",
+      "name": "Has Verified Email & DNS MX?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1480, 340]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": { "__rl": true, "value": "", "mode": "id" },
+        "sheetName": { "__rl": true, "value": "Manual_Research", "mode": "name" },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "matchingColumns": ["domain"],
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "save-manual-research",
+      "name": "Save Unverified to Manual Queue (Google Sheets)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [1720, 580]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map((item) => {\n  const d = item.json;\n  const tech = Array.isArray(d.detectedTechStack) ? d.detectedTechStack : [];\n  const jobs = Number(d.openJobsCount || 0);\n  let score = 35;\n  if (d.emailProvider === 'Google Workspace' || d.emailProvider === 'Microsoft 365') score += 15;\n  if (d.hasPricingPage) score += 10;\n  if (d.hasOnlineBooking) score += 10;\n  if (jobs > 0) score += 15;\n  if (tech.length >= 3) score += 10;\n  if (d.linkedinUrl) score += 5;\n\n  const finalScore = Math.min(100, score);\n  const tier = finalScore >= 75 ? 'HOT' : finalScore >= 55 ? 'WARM' : 'STANDARD';\n  const signal = jobs > 0\n    ? `Hiring (${jobs} open roles on ${d.atsProvider || 'careers'})`\n    : tech.length > 0\n      ? `Running ${tech.slice(0, 3).join(', ')}`\n      : 'Active B2B website';\n\n  return {\n    json: {\n      domain: d.domain,\n      companyName: d.companyName || d.domain,\n      accountScore: finalScore,\n      priority: tier,\n      primaryEmail: d.primaryEmail,\n      emailProvider: d.emailProvider || 'Unknown',\n      phones: (d.phones || []).join(', '),\n      openJobsCount: jobs,\n      atsProvider: d.atsProvider || '',\n      hasPricingPage: Boolean(d.hasPricingPage),\n      hasOnlineBooking: Boolean(d.hasOnlineBooking),\n      techStack: tech.join(', '),\n      linkedinUrl: d.linkedinUrl || '',\n      contactPageUrl: d.contactPageUrl || '',\n      buyingSignal: signal,\n      emailSubject: `Quick idea for ${d.companyName || d.domain}`,\n      emailBody: `Hi team,\\n\\nNoticed ${d.companyName || d.domain} (${signal}). Wanted to share a quick idea tailored to your current setup.\\n\\nOpen to a 5-minute chat this week?\\n\\nBest,`,\n      enrichedAt: new Date().toISOString().slice(0, 10)\n    }\n  };\n});"
+      },
+      "id": "score-accounts",
+      "name": "Score Accounts & Buying Signals",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1720, 300]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": { "__rl": true, "value": "", "mode": "id" },
+        "sheetName": { "__rl": true, "value": "Enriched_Accounts", "mode": "name" },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "matchingColumns": ["domain"],
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "upsert-accounts",
+      "name": "Upsert Enriched Accounts (Google Sheets)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [1980, 220]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" },
+                "conditions": [
+                  {
+                    "id": "tier-hot",
+                    "leftValue": "={{ $json.priority }}",
+                    "rightValue": "HOT",
+                    "operator": { "type": "string", "operation": "equals" }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "HOT"
+            },
+            {
+              "conditions": {
+                "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" },
+                "conditions": [
+                  {
+                    "id": "tier-warm",
+                    "leftValue": "={{ $json.priority }}",
+                    "rightValue": "WARM",
+                    "operator": { "type": "string", "operation": "equals" }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "WARM"
             }
           ]
-        }
+        },
+        "options": {}
       },
-      "id": "filter-mx-valid",
-      "name": "Keep Only MX-Verified Leads",
-      "type": "n8n-nodes-base.if",
+      "id": "route-tier",
+      "name": "Route by Account Tier",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [1980, 400]
+    },
+    {
+      "parameters": {
+        "jsCode": "const hot = $input.all().map((i) => i.json).sort((a, b) => b.accountScore - a.accountScore);\nif (hot.length === 0) return [];\nconst lines = hot.slice(0, 15).map((a, idx) => `${idx + 1}. *${a.companyName}* (${a.domain}) — *${a.accountScore}/100*\\n   📧 ${a.primaryEmail} (${a.emailProvider}) | Signal: ${a.buyingSignal}`);\nreturn [{ json: { digestText: `🔥 *B2B Hot Accounts Enriched (${hot.length})*\\n\\n${lines.join('\\n\\n')}` } }];"
+      },
+      "id": "compile-digest",
+      "name": "Compile Account Digest",
+      "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [760, 300]
+      "position": [2240, 320]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": { "__rl": true, "value": "", "mode": "id" },
+        "text": "={{ $json.digestText }}",
+        "otherOptions": {}
+      },
+      "id": "send-slack-digest",
+      "name": "Send Account Digest (Slack)",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [2480, 320]
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "operation": "create",
+        "subject": "={{ $json.emailSubject }}",
+        "message": "={{ $json.emailBody }}",
+        "options": { "sendTo": "={{ $json.primaryEmail }}" }
+      },
+      "id": "create-gmail-draft",
+      "name": "Create Intro Email Draft (Gmail)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [2240, 500]
     }
   ],
   "connections": {
-    "Manual Trigger": {
+    "Every Tuesday 9 AM": { "main": [[{ "node": "Read Input Domains (Google Sheets)", "type": "main", "index": 0 }]] },
+    "Read Input Domains (Google Sheets)": { "main": [[{ "node": "Batch Domains Into Array", "type": "main", "index": 0 }]] },
+    "Batch Domains Into Array": { "main": [[{ "node": "Has Domains To Enrich?", "type": "main", "index": 0 }]] },
+    "Has Domains To Enrich?": { "main": [[{ "node": "Analyze B2B Websites (Apify)", "type": "main", "index": 0 }], []] },
+    "Analyze B2B Websites (Apify)": { "main": [[{ "node": "Check Apify Response Valid", "type": "main", "index": 0 }]] },
+    "Check Apify Response Valid": {
       "main": [
-        [
-          {
-            "node": "Analyze B2B Websites (Apify)",
-            "type": "main",
-            "index": 0
-          }
-        ]
+        [{ "node": "Has Verified Email & DNS MX?", "type": "main", "index": 0 }],
+        [{ "node": "Send Pipeline Error Alert (Slack)", "type": "main", "index": 0 }]
       ]
     },
-    "Analyze B2B Websites (Apify)": {
+    "Has Verified Email & DNS MX?": {
       "main": [
-        [
-          {
-            "node": "Keep Only MX-Verified Leads",
-            "type": "main",
-            "index": 0
-          }
-        ]
+        [{ "node": "Score Accounts & Buying Signals", "type": "main", "index": 0 }],
+        [{ "node": "Save Unverified to Manual Queue (Google Sheets)", "type": "main", "index": 0 }]
       ]
-    }
+    },
+    "Score Accounts & Buying Signals": {
+      "main": [[
+        { "node": "Upsert Enriched Accounts (Google Sheets)", "type": "main", "index": 0 },
+        { "node": "Route by Account Tier", "type": "main", "index": 0 }
+      ]]
+    },
+    "Route by Account Tier": {
+      "main": [
+        [{ "node": "Compile Account Digest", "type": "main", "index": 0 }],
+        [{ "node": "Create Intro Email Draft (Gmail)", "type": "main", "index": 0 }]
+      ]
+    },
+    "Compile Account Digest": { "main": [[{ "node": "Send Account Digest (Slack)", "type": "main", "index": 0 }]] }
   },
-  "settings": {
-    "executionOrder": "v1"
-  }
+  "settings": { "executionOrder": "v1" }
 }

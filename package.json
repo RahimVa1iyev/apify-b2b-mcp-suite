@@ -1,6 +1,6 @@
 {
   "name": "apify-b2b-mcp-suite",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Official Model Context Protocol (MCP) server wrapping Rahim Valiyev's 4 production Apify B2B & E-Commerce Intelligence Actors (YC Startup Leads, B2B Website Contact & Tech Stack, ATS Career Jobs, Shopify/WooCommerce Leads).",
   "type": "module",
   "main": "src/index.mjs",

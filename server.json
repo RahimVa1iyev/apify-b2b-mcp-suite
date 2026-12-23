@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.github.RahimVa1iyev/apify-b2b-mcp-suite",
+  "description": "4 production B2B & E-Commerce Lead Intelligence MCP tools powered by Apify: YC Startup Leads, B2B Website Contact & DNS MX Analyzer, Direct ATS Career Jobs (Greenhouse/Ashby/Lever/SmartRecruiters), and Shopify & WooCommerce Store Leads.",
+  "repository": {
+    "url": "https://github.com/RahimVa1iyev/apify-b2b-mcp-suite",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registry_type": "npm",
+      "identifier": "apify-b2b-mcp-suite",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environment_variables": [
+        {
+          "name": "APIFY_TOKEN",
+          "description": "Your Apify API token (free tier includes $5/mo credit). Create at https://console.apify.com/settings/integrations?createApiToken=true&for=MCP",
+          "is_required": true,
+          "is_secret": true
+        }
+      ]
+    }
+  ]
+}

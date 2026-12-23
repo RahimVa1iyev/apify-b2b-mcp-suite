@@ -1,0 +1,33 @@
+{
+  "name": "apify-b2b-mcp-suite",
+  "version": "1.0.0",
+  "description": "Official Model Context Protocol (MCP) server wrapping Rahim Valiyev's 4 production Apify B2B & E-Commerce Intelligence Actors (YC Startup Leads, B2B Website Contact & Tech Stack, ATS Career Jobs, Shopify/WooCommerce Leads).",
+  "type": "module",
+  "main": "src/index.mjs",
+  "bin": {
+    "apify-b2b-mcp-suite": "./src/index.mjs"
+  },
+  "scripts": {
+    "start": "node src/index.mjs",
+    "test:list": "node scripts/test-mcp-list.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "apify",
+    "b2b-leads",
+    "y-combinator",
+    "ats-jobs",
+    "shopify",
+    "woocommerce",
+    "lead-enrichment"
+  ],
+  "author": "Rahim Valiyev",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1"
+  }
+}

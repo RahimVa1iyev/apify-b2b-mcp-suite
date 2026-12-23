@@ -23,10 +23,20 @@ async function checkActor(a) {
     if (!res.ok) return { ...a, ok: false, error: `HTTP ${res.status}` };
     const { data } = await res.json();
     const s = data?.stats || {};
+    const categories = Array.isArray(data?.categories) ? data.categories : [];
+    const notice = data?.notice || 'NONE';
+    const defaultRunMem = data?.defaultRunOptions?.memoryMbytes ?? 0;
+    const driftIssues = [];
+    if (categories.length === 0) driftIssues.push('empty categories');
+    if (notice !== 'NONE') driftIssues.push(`notice=${notice}`);
+    if (defaultRunMem > 2048) driftIssues.push(`defaultMem=${defaultRunMem}MB`);
     return {
         ...a,
         ok: true,
         isListed: Boolean(data?.isListed),
+        categoriesCount: categories.length,
+        notice,
+        driftIssues,
         users30d: s.totalUsers30Days ?? 0,
         totalUsers: s.totalUsers ?? 0,
         totalRuns: s.totalRuns ?? 0,
@@ -56,6 +66,7 @@ const [actorRes, upstreamRes] = await Promise.all([
 
 const failedUpstreams = upstreamRes.filter((u) => !u.ok);
 const delistedActors = actorRes.filter((a) => !a.ok || !a.isListed);
+const driftActors = actorRes.filter((a) => a.driftIssues && a.driftIssues.length > 0);
 
 console.log('Actors:', JSON.stringify(actorRes, null, 2));
 console.log('Upstreams:', JSON.stringify(upstreamRes, null, 2));
@@ -64,9 +75,9 @@ const botToken = process.env.TELEGRAM_BOT_TOKEN;
 const chatId = process.env.TELEGRAM_CHAT_ID;
 const forceNotify = process.env.FORCE_NOTIFY === 'true';
 
-if (botToken && chatId && (failedUpstreams.length > 0 || delistedActors.length > 0 || forceNotify)) {
+if (botToken && chatId && (failedUpstreams.length > 0 || delistedActors.length > 0 || driftActors.length > 0 || forceNotify)) {
     const header =
-        failedUpstreams.length > 0 || delistedActors.length > 0
+        failedUpstreams.length > 0 || delistedActors.length > 0 || driftActors.length > 0
             ? '🚨 <b>7/24 Bulud Gözətçisi — Xəbərdarlıq!</b>'
             : '☁️ <b>7/24 Bulud Gözətçisi — Hamısı Qaydasındadır</b>';
 
@@ -75,7 +86,7 @@ if (botToken && chatId && (failedUpstreams.length > 0 || delistedActors.length >
         '',
         ...actorRes.map(
             (a) =>
-                `${a.isListed ? '🟢' : '🔴'} <b>${a.label}</b> — İstifadəçi: ${a.totalUsers} (30g: ${a.users30d}) | Runs: ${a.totalRuns}`
+                `${a.isListed && (!a.driftIssues || a.driftIssues.length === 0) ? '🟢' : '🔴'} <b>${a.label}</b> — İstifadəçi: ${a.totalUsers} (30g: ${a.users30d}) | Runs: ${a.totalRuns}${a.driftIssues?.length ? ` | ⚠️ ${a.driftIssues.join(', ')}` : ''}`
         ),
         '',
         `API Sağlamlığı: <b>${upstreamRes.length - failedUpstreams.length}/${upstreamRes.length} OK</b>`,

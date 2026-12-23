@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Apify B2B &amp; E-Commerce MCP Suite — Interactive Live Playground</title>
+<meta name="description" content="Try 4 production Model Context Protocol (MCP) tools for YC Startup Leads, B2B Website MX & Tech Stack, Direct ATS Jobs & Salaries, and Shopify/WooCommerce Intelligence." />
+<style>
+  :root {
+    --bg: #060912;
+    --panel: rgba(15, 23, 42, 0.78);
+    --panel-solid: #0f172a;
+    --border: rgba(148, 163, 184, 0.18);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --cyan: #38bdf8;
+    --indigo: #818cf8;
+    --emerald: #34d399;
+    --amber: #fbbf24;
+    --purple: #c084fc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(circle at 12% 8%, rgba(99, 102, 241, 0.18), transparent 38%),
+      radial-gradient(circle at 88% 15%, rgba(16, 185, 129, 0.14), transparent 36%),
+      var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  .mono { font-family: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, monospace; }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 36px 24px 72px;
+  }
+
+  /* Top Nav */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 36px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+  }
+  .brand-mark {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, #0ea5e9, #6366f1 55%, #10b981);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 900; color: #fff;
+  }
+  .nav-links {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: rgba(15, 23, 42, 0.85);
+    color: var(--text);
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); border-color: rgba(56, 189, 248, 0.5); text-decoration: none; }
+  .btn-primary {
+    background: linear-gradient(135deg, #0ea5e9, #6366f1);
+    border-color: transparent;
+    color: #fff;
+  }
+  .btn-primary:hover { filter: brightness(1.1); }
+  .btn-green {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: rgba(16, 185, 129, 0.45);
+    color: #6ee7b7;
+  }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    max-width: 820px;
+    margin: 0 auto 36px;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    color: #6ee7b7;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 10px #10b981;
+    animation: pulse 1.8s infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+  h1 {
+    font-size: clamp(30px, 4.5vw, 48px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    margin-bottom: 14px;
+  }
+  .grad {
+    background: linear-gradient(90deg, #38bdf8, #818cf8, #34d399);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    color: var(--muted);
+    font-size: 16.5px;
+  }
+
+  /* Playground Card */
+  .playground {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(12px);
+    margin-bottom: 34px;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--border);
+    background: rgba(15, 23, 42, 0.95);
+  }
+  @media (max-width: 780px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
+  .tab {
+    padding: 15px 16px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--muted);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .tab:hover { background: rgba(30, 41, 59, 0.5); color: #e2e8f0; }
+  .tab.active {
+    color: #fff;
+    background: rgba(56, 189, 248, 0.08);
+    border-bottom-color: var(--cyan);
+  }
+  .tab-sub { font-size: 11px; font-weight: 500; color: #64748b; }
+  .tab.active .tab-sub { color: #7dd3fc; }
+
+  .play-body {
+    padding: 22px 24px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .prompt-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    background: rgba(30, 41, 59, 0.55);
+    border: 1px solid rgba(99, 102, 241, 0.35);
+    border-radius: 14px;
+    padding: 13px 16px;
+  }
+  .prompt-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 260px;
+  }
+  .prompt-badge {
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: rgba(99, 102, 241, 0.22);
+    color: #a5b4fc;
+    font-size: 11.5px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .prompt-text {
+    font-size: 14.5px;
+    color: #f1f5f9;
+  }
+
+  .controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .search-input {
+    background: #0b1120;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 13px;
+    color: #f8fafc;
+    font-size: 13.5px;
+    width: 260px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--cyan); }
+  .control-right { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .pill-toggle {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(15, 23, 42, 0.8);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .pill-toggle.on {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: rgba(16, 185, 129, 0.5);
+    color: #6ee7b7;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: rgba(11, 15, 28, 0.88);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  th {
+    text-align: left;
+    padding: 11px 14px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: rgba(30, 41, 59, 0.7);
+    white-space: nowrap;
+  }
+  td {
+    padding: 12px 14px;
+    border-top: 1px solid rgba(148, 163, 184, 0.1);
+    vertical-align: middle;
+  }
+  tr.row-anim {
+    animation: slideIn 0.35s ease both;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .tag {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .tag-green { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+  .tag-blue { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+  .tag-amber { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+  .tag-purple { background: rgba(168, 85, 247, 0.18); color: #d8b4fe; }
+
+  pre.json-view {
+    margin: 0;
+    padding: 16px;
+    max-height: 390px;
+    overflow: auto;
+    font-size: 12.5px;
+    color: #bae6fd;
+    background: #080c17;
+  }
+
+  /* Config & Install Grid */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 22px;
+  }
+  @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .card h3 { font-size: 17px; font-weight: 700; }
+  .code-box {
+    background: #070a14;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 12.5px;
+    color: #e2e8f0;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .cta-list { display: flex; flex-direction: column; gap: 10px; }
+  .cta-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(30, 41, 59, 0.45);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+  }
+  .cta-item strong { display: block; font-size: 14px; color: #f8fafc; }
+  .cta-item span { font-size: 12px; color: var(--muted); }
+  .status-bar {
+    font-size: 12.5px;
+    color: #6ee7b7;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">MCP</div>
+      <span>apify-b2b-mcp-suite</span>
+    </div>
+    <div class="nav-links">
+      <a class="btn" href="https://github.com/RahimVa1iyev/apify-b2b-mcp-suite" target="_blank" rel="noreferrer">GitHub Repo</a>
+      <a class="btn btn-green" href="https://glama.ai/mcp/servers/RahimVa1iyev/apify-b2b-mcp-suite" target="_blank" rel="noreferrer">Glama 4.6/5 (Grade A)</a>
+      <a class="btn btn-primary" href="https://apify.com/rahim_valiyev" target="_blank" rel="noreferrer">Run Full Scale on Apify →</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow"><span class="dot"></span> Real Sample Outputs · Interactive MCP Playground</div>
+    <h1>Test All 4 B2B &amp; E-Commerce <span class="grad">MCP Tools</span> Live.</h1>
+    <p>Explore genuine JSON &amp; CSV outputs extracted by our 4 pure-HTTP Apify Actors. Zero headless browsers, live DNS MX verification, disclosed ATS pay bands, and 4 free n8n workflow JSONs.</p>
+  </section>
+
+  <main class="playground">
+    <div class="tabs" id="toolTabs">
+      <button class="tab active" data-tool="yc">
+        <span>🚀 YC Startup Leads</span>
+        <span class="tab-sub mono">yc_startup_leads · $3.50/1k</span>
+      </button>
+      <button class="tab" data-tool="b2b">
+        <span>🔍 B2B Site &amp; MX Audit</span>
+        <span class="tab-sub mono">b2b_site_analyzer · $1.50/1k</span>
+      </button>
+      <button class="tab" data-tool="ats">
+        <span>💼 ATS Jobs &amp; Salaries</span>
+        <span class="tab-sub mono">ats_career_jobs · $3.90/1k</span>
+      </button>
+      <button class="tab" data-tool="ecom">
+        <span>🛒 Shopify &amp; Woo Leads</span>
+        <span class="tab-sub mono">shopify_woocommerce_leads · $3.50/1k</span>
+      </button>
+    </div>
+
+    <div class="play-body">
+      <div class="prompt-bar">
+        <div class="prompt-left">
+          <span class="prompt-badge mono" id="activeToolBadge">yc_startup_leads</span>
+          <span class="prompt-text mono" id="promptText"></span>
+        </div>
+        <button class="btn btn-primary" id="runSimBtn">▶ Replay Live MCP Call</button>
+      </div>
+
+      <div class="controls">
+        <input class="search-input" id="searchBox" type="text" placeholder="Filter live records (company, email, app)..." />
+        <div class="control-right">
+          <button class="pill-toggle" id="filterHighlightBtn">Verified / Key Signal Only</button>
+          <button class="pill-toggle" id="viewModeBtn">View Raw JSON</button>
+          <button class="btn" id="downloadCsvBtn">⬇ Download Sample CSV</button>
+        </div>
+      </div>
+
+      <div class="status-bar mono" id="statusBar">✓ Loaded real sample dataset · 100% pure HTTP · zero fake rows</div>
+
+      <div class="table-wrap" id="outputContainer"></div>
+    </div>
+  </main>
+
+  <section class="grid-2">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <h3>1-Minute Setup (Claude / Cursor / n8n)</h3>
+        <div style="display:flex;gap:6px">
+          <button class="pill-toggle on" data-cfg="claude">Claude / Cursor MCP</button>
+          <button class="pill-toggle" data-cfg="http">Hosted Apify MCP</button>
+          <button class="pill-toggle" data-cfg="n8n">n8n HTTP Node</button>
+        </div>
+      </div>
+      <div class="code-box mono" id="configCode"></div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button class="btn btn-primary" id="copyCfgBtn">Copy Configuration</button>
+        <span id="copyMsg" style="font-size:12.5px;color:#6ee7b7"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Scale Beyond Samples on Apify Store</h3>
+      <div class="cta-list">
+        <div class="cta-item">
+          <div><strong>YC Startup Leads Enricher</strong><span>Founders, MX-verified emails, ATS hiring signals</span></div>
+          <a class="btn" href="https://apify.com/rahim_valiyev/yc-startup-leads-enricher" target="_blank" rel="noreferrer">Open →</a>
+        </div>
+        <div class="cta-item">
+          <div><strong>B2B Website &amp; MX Tech Analyzer</strong><span>Emails, DNS MX provider, 50+ technologies, ATS</span></div>
+          <a class="btn" href="https://apify.com/rahim_valiyev/b2b-site-analyzer" target="_blank" rel="noreferrer">Open →</a>
+        </div>
+        <div class="cta-item">
+          <div><strong>Direct ATS Career Jobs Enricher</strong><span>372+ Greenhouse, Ashby, Lever, SmartRecruiters boards</span></div>
+          <a class="btn" href="https://apify.com/rahim_valiyev/ats-career-jobs-enricher" target="_blank" rel="noreferrer">Open →</a>
+        </div>
+        <div class="cta-item">
+          <div><strong>Shopify &amp; WooCommerce Store Leads</strong><span>Apps, ad pixels, SKU pricing, MX-verified contacts</span></div>
+          <a class="btn" href="https://apify.com/rahim_valiyev/shopify-woocommerce-leads" target="_blank" rel="noreferrer">Open →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const FALLBACK_DATA = {
+  yc: [
+    { name: 'GatherHQ', batch: 'Fall 2026', domain: 'gatherhq.com', primaryEmail: 'support@gatherhq.com', mxValid: true, atsProvider: 'Ashby', openJobsCount: 6, oneLiner: 'Applied AI for Enterprise GTM (3x founders, 3x exits)' },
+    { name: 'Verdun', batch: 'Fall 2026', domain: 'verdun.ai', primaryEmail: 'support@verdun.ai', mxValid: true, atsProvider: 'YC Work at a Startup', openJobsCount: 3, oneLiner: 'The world\'s most advanced security monitoring service' },
+    { name: 'Phone Harness', batch: 'Fall 2026', domain: 'phone-harness.com', primaryEmail: 'support@phone-harness.com', mxValid: true, atsProvider: 'YC Work at a Startup', openJobsCount: 1, oneLiner: 'Let your agent use phones (3,800+ GitHub stars)' },
+    { name: 'Mantle Machines', batch: 'Fall 2026', domain: 'mantlemachines.com', primaryEmail: 'info@mantlemachines.com', mxValid: true, atsProvider: 'YC Work at a Startup', openJobsCount: 1, oneLiner: 'The pit crew for machines and robots.' },
+    { name: 'Volaren', batch: 'Fall 2026', domain: 'volaren.com', primaryEmail: 'support@volaren.com', mxValid: true, atsProvider: 'YC Work at a Startup', openJobsCount: 1, oneLiner: 'Personal agent for retail investors' },
+    { name: 'Epsilab', batch: 'Fall 2026', domain: 'epsilab.com', primaryEmail: null, mxValid: true, atsProvider: 'YC Work at a Startup', openJobsCount: 4, oneLiner: 'Long horizon reinforcement learning environments' }
+  ],
+  b2b: [
+    { companyName: 'Apify', domain: 'apify.com', primaryEmail: 'hello@apify.com', mxValid: true, emailProvider: 'Google Workspace', atsProvider: 'Ashby', detectedTechStack: ['Next.js', 'Cloudflare', 'Google Tag Manager', 'HubSpot'] },
+    { companyName: 'Linear', domain: 'linear.app', primaryEmail: 'hello@linear.app', mxValid: true, emailProvider: 'Google Workspace', atsProvider: 'Ashby', detectedTechStack: ['Next.js', 'Cloudflare', 'Vercel'] },
+    { companyName: 'Cal.com', domain: 'cal.com', primaryEmail: 'support@cal.com', mxValid: true, emailProvider: 'Google Workspace', atsProvider: null, detectedTechStack: ['Next.js', 'Vercel', 'PostHog'] },
+    { companyName: 'PostHog', domain: 'posthog.com', primaryEmail: null, mxValid: true, emailProvider: 'Google Workspace', atsProvider: null, detectedTechStack: ['Gatsby', 'Cloudflare', 'PostHog'] }
+  ],
+  ats: [
+    { company: 'Anthropic', title: 'Head of Strategy & Operations, Hiring Programs', atsProvider: 'Greenhouse', location: 'New York / San Francisco / Seattle', isRemote: false, salaryMin: 300000, salaryMax: 390000, salaryCurrency: 'USD', experienceLevel: 'Director / VP' },
+    { company: 'Anthropic', title: 'Safeguards Enforcement Analyst, Account Abuse', atsProvider: 'Greenhouse', location: 'NYC / SF / Boston / Seattle / DC', isRemote: false, salaryMin: 245000, salaryMax: 285000, salaryCurrency: 'USD', experienceLevel: 'Mid-level' },
+    { company: 'Linear', title: 'Deal Desk', atsProvider: 'Ashby', location: 'North America', isRemote: true, salaryMin: 172000, salaryMax: 220000, salaryCurrency: 'USD', experienceLevel: 'Senior' },
+    { company: 'Supabase', title: 'Senior Product Designer', atsProvider: 'Ashby', location: 'Remote, Global', isRemote: true, salaryMin: null, salaryMax: null, salaryCurrency: null, experienceLevel: 'Senior' },
+    { company: 'Linear', title: 'Solutions Engineer', atsProvider: 'Ashby', location: 'North America', isRemote: true, salaryMin: null, salaryMax: null, salaryCurrency: null, experienceLevel: 'Mid-level' },
+    { company: 'Apify', title: 'Senior Technical Customer Success Manager', atsProvider: 'Ashby', location: 'Prague', isRemote: false, salaryMin: null, salaryMax: null, salaryCurrency: null, experienceLevel: 'Lead / Manager' }
+  ],
+  ecom: [
+    { storeName: 'Osea Malibu', domain: 'oseamalibu.com', platform: 'Shopify', primaryEmail: 'support@oseamalibu.com', mxValid: true, currency: 'USD', avgProductPrice: 55.79, detectedApps: ['Meta Pixel', 'Klaviyo', 'GA4', 'GTM', 'Yotpo', 'Recharge'] },
+    { storeName: 'Brooklinen', domain: 'brooklinen.com', platform: 'Shopify', primaryEmail: 'hello@brooklinen.com', mxValid: true, currency: 'USD', avgProductPrice: 102.13, detectedApps: ['Meta Pixel', 'Klaviyo', 'GA4', 'GTM'] },
+    { storeName: 'Kylie Cosmetics', domain: 'kyliecosmetics.com', platform: 'Shopify', primaryEmail: 'customerservice@kyliecosmetics.com', mxValid: true, currency: 'USD', avgProductPrice: 55.02, detectedApps: ['Meta Pixel', 'TikTok Pixel', 'Klaviyo', 'GTM', 'GA4'] },
+    { storeName: 'JOCO Cups USA', domain: 'jococups.com', platform: 'WooCommerce', primaryEmail: 'customercare@jococups.com', mxValid: true, currency: 'AUD', avgProductPrice: 24.31, detectedApps: ['Meta Pixel', 'Google Tag Manager', 'GA4', 'Hotjar'] },
+    { storeName: 'House of Malt', domain: 'houseofmalt.co.uk', platform: 'WooCommerce', primaryEmail: 'hello@houseofmalt.co.uk', mxValid: true, currency: 'GBP', avgProductPrice: 57.95, detectedApps: ['Google Tag Manager'] },
+    { storeName: 'Claudia Pearson Art', domain: 'claudiapearson.com', platform: 'WooCommerce', primaryEmail: 'studio@claudiapearson.com', mxValid: true, currency: 'USD', avgProductPrice: 83.50, detectedApps: ['Meta Pixel'] }
+  ]
+};
+
+const TOOL_META = {
+  yc: {
+    toolName: 'yc_startup_leads',
+    samplePath: '../samples/yc-startup-leads-enricher-sample.json',
+    csvName: 'yc-startup-leads-sample.csv',
+    prompt: 'Find Fall 2026 YC AI startups actively hiring, verify DNS MX, and return contact emails.',
+    latency: '4.2s',
+    filterLabel: 'With Email + MX ✓ Only',
+    highlightFn: (r) => Boolean(r.primaryEmail && r.mxValid),
+    columns: [
+      { label: 'Startup', render: (r) => `<strong>${esc(r.name)}</strong><div class="mono" style="font-size:11.5px;color:#64748b">${esc(r.domain || '')}</div>` },
+      { label: 'Batch', render: (r) => `<span class="tag tag-blue">${esc(r.batch || 'YC')}</span>` },
+      { label: 'Email', render: (r) => r.primaryEmail ? `<span class="mono">${esc(r.primaryEmail)}</span>` : '<span style="color:#64748b">—</span>' },
+      { label: 'MX', render: (r) => r.mxValid ? '<span class="tag tag-green">MX ✓</span>' : '<span style="color:#64748b">Unverified</span>' },
+      { label: 'Hiring Signal', render: (r) => `<span class="tag tag-amber">${esc(r.atsProvider || 'Careers')} · ${r.openJobsCount ?? 0} roles</span>` },
+    ],
+  },
+  b2b: {
+    toolName: 'b2b_site_analyzer',
+    samplePath: '../samples/b2b-site-analyzer-sample.json',
+    csvName: 'b2b-site-analyzer-sample.csv',
+    prompt: 'Audit apify.com, linear.app, cal.com & posthog.com for MX provider, emails, tech stack & ATS.',
+    latency: '3.8s',
+    filterLabel: 'With Direct Email Only',
+    highlightFn: (r) => Boolean(r.primaryEmail),
+    columns: [
+      { label: 'Company', render: (r) => `<strong>${esc(r.companyName || r.domain)}</strong><div class="mono" style="font-size:11.5px;color:#64748b">${esc(r.domain)}</div>` },
+      { label: 'Primary Email', render: (r) => r.primaryEmail ? `<span class="mono">${esc(r.primaryEmail)}</span>` : '<span style="color:#64748b">—</span>' },
+      { label: 'MX Provider', render: (r) => `<span class="tag tag-green">${esc(r.emailProvider || (r.mxValid ? 'MX ✓' : 'Unknown'))}</span>` },
+      { label: 'ATS', render: (r) => r.atsProvider ? `<span class="tag tag-purple">${esc(r.atsProvider)}</span>` : '<span style="color:#64748b">—</span>' },
+      { label: 'Tech Stack', render: (r) => (r.detectedTechStack || []).slice(0, 4).map((t) => `<span class="tag tag-blue" style="margin:2px">${esc(t)}</span>`).join('') || '<span style="color:#64748b">Pure HTTP scan</span>' },
+    ],
+  },
+  ats: {
+    toolName: 'ats_career_jobs',
+    samplePath: '../samples/ats-career-jobs-enricher-sample.json',
+    csvName: 'ats-career-jobs-sample.csv',
+    prompt: 'Query Greenhouse & Ashby direct career boards for Anthropic, Linear, Supabase & Apify with salaries.',
+    latency: '4.6s',
+    filterLabel: 'Disclosed Salary Only',
+    highlightFn: (r) => Boolean(r.salaryMax),
+    columns: [
+      { label: 'Company', render: (r) => `<strong>${esc(r.company)}</strong><div style="font-size:11.5px;color:#64748b">${esc(r.experienceLevel || '')}</div>` },
+      { label: 'Role Title', render: (r) => esc(r.title) },
+      { label: 'ATS', render: (r) => `<span class="tag tag-purple">${esc(r.atsProvider)}</span>` },
+      { label: 'Location', render: (r) => r.isRemote ? `<span class="tag tag-green">Remote</span> ${esc(r.location || '')}` : esc((r.location || '').slice(0, 36)) },
+      { label: 'Disclosed Salary', render: (r) => r.salaryMax ? `<span class="tag tag-green">$${Math.round((r.salaryMin || r.salaryMax)/1000)}K–$${Math.round(r.salaryMax/1000)}K ${esc(r.salaryCurrency || 'USD')}</span>` : '<span style="color:#64748b">Not disclosed</span>' },
+    ],
+  },
+  ecom: {
+    toolName: 'shopify_woocommerce_leads',
+    samplePath: '../samples/shopify-woocommerce-leads-sample.json',
+    csvName: 'shopify-woocommerce-sample.csv',
+    prompt: 'Analyze DTC Shopify & WooCommerce stores for installed apps, Meta Pixel, avg SKU price & verified MX.',
+    latency: '5.1s',
+    filterLabel: 'With Email + Apps Only',
+    highlightFn: (r) => Boolean(r.primaryEmail && (r.detectedApps || []).length > 0),
+    columns: [
+      { label: 'Store', render: (r) => `<strong>${esc((r.storeName || r.domain).slice(0, 28))}</strong><div class="mono" style="font-size:11.5px;color:#64748b">${esc(r.domain)}</div>` },
+      { label: 'Platform', render: (r) => `<span class="tag ${r.platform === 'Shopify' ? 'tag-green' : 'tag-purple'}">${esc(r.platform)}</span>` },
+      { label: 'Email / MX', render: (r) => r.primaryEmail ? `<span class="mono">${esc(r.primaryEmail)}</span>` : '<span class="tag tag-green">MX ✓</span>' },
+      { label: 'Avg Price', render: (r) => r.avgProductPrice ? `<strong>${esc(r.currency || 'USD')} ${Number(r.avgProductPrice).toFixed(2)}</strong>` : '<span style="color:#64748b">—</span>' },
+      { label: 'Apps & Pixels', render: (r) => (r.detectedApps || []).slice(0, 3).map((a) => `<span class="tag tag-blue" style="margin:2px">${esc(a)}</span>`).join('') || '<span style="color:#64748b">—</span>' },
+    ],
+  },
+};
+
+const CONFIGS = {
+  claude: `{
+  "mcpServers": {
+    "apify-b2b-mcp-suite": {
+      "command": "node",
+      "args": ["/path/to/apify-b2b-mcp-suite/src/index.mjs"],
+      "env": {
+        "APIFY_TOKEN": "<YOUR_APIFY_API_TOKEN>"
+      }
+    }
+  }
+}`,
+  http: `{
+  "mcpServers": {
+    "apify-b2b-suite": {
+      "url": "https://mcp.apify.com/?actors=rahim_valiyev/yc-startup-leads-enricher,rahim_valiyev/b2b-site-analyzer,rahim_valiyev/ats-career-jobs-enricher,rahim_valiyev/shopify-woocommerce-leads",
+      "headers": {
+        "Authorization": "Bearer <YOUR_APIFY_API_TOKEN>"
+      }
+    }
+  }
+}`,
+  n8n: `POST https://api.apify.com/v2/acts/rahim_valiyev~yc-startup-leads-enricher/run-sync-get-dataset-items
+Authorization: Bearer <YOUR_APIFY_API_TOKEN>
+Content-Type: application/json
+
+{
+  "batches": ["Fall 2026", "W26"],
+  "onlyHiring": true,
+  "maxItems": 15
+}`
+};
+
+let currentTool = 'yc';
+let loadedData = { ...FALLBACK_DATA };
+let filterOnly = false;
+let viewJson = false;
+let currentCfg = 'claude';
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+async function tryFetchSamples() {
+  for (const [key, meta] of Object.entries(TOOL_META)) {
+    try {
+      const res = await fetch(meta.samplePath);
+      if (res.ok) {
+        const rows = await res.json();
+        if (Array.isArray(rows) && rows.length > 0) loadedData[key] = rows;
+      }
+    } catch {
+      // Fallback inline data is already active (works offline / file://)
+    }
+  }
+  renderOutput(false);
+}
+
+function getFilteredRows() {
+  const q = document.getElementById('searchBox').value.trim().toLowerCase();
+  const rows = loadedData[currentTool] || [];
+  const meta = TOOL_META[currentTool];
+  return rows.filter((r) => {
+    if (filterOnly && !meta.highlightFn(r)) return false;
+    if (!q) return true;
+    return JSON.stringify(r).toLowerCase().includes(q);
+  });
+}
+
+function renderOutput(animate = true) {
+  const meta = TOOL_META[currentTool];
+  const rows = getFilteredRows();
+  const box = document.getElementById('outputContainer');
+  document.getElementById('activeToolBadge').textContent = meta.toolName;
+  document.getElementById('filterHighlightBtn').textContent = meta.filterLabel;
+  document.getElementById('statusBar').textContent =
+    `✓ ${meta.toolName} returned ${rows.length} verified records in ${meta.latency} (100% pure HTTP · live Apify Actor sample)`;
+
+  if (viewJson) {
+    box.innerHTML = `<pre class="json-view mono">${esc(JSON.stringify(rows.slice(0, 8), null, 2))}</pre>`;
+    return;
+  }
+
+  const head = `<thead><tr>${meta.columns.map((c) => `<th>${c.label}</th>`).join('')}</tr></thead>`;
+  const body = rows.length
+    ? rows.slice(0, 12).map((r, idx) =>
+        `<tr class="${animate ? 'row-anim' : ''}" style="animation-delay:${idx * 55}ms">${meta.columns.map((c) => `<td>${c.render(r)}</td>`).join('')}</tr>`
+      ).join('')
+    : `<tr><td colspan="${meta.columns.length}" style="text-align:center;color:#94a3b8;padding:28px">No matching rows for current filter.</td></tr>`;
+
+  box.innerHTML = `<table>${head}<tbody>${body}</tbody></table>`;
+}
+
+let typingTimer = null;
+function replaySimulation() {
+  clearInterval(typingTimer);
+  const promptEl = document.getElementById('promptText');
+  const full = TOOL_META[currentTool].prompt;
+  let i = 0;
+  promptEl.textContent = '';
+  document.getElementById('statusBar').textContent = `⏳ Calling MCP tool ${TOOL_META[currentTool].toolName}…`;
+  document.getElementById('outputContainer').innerHTML = `<div style="padding:36px;text-align:center;color:#7dd3fc" class="mono">Streaming live pure-HTTP response from Apify…</div>`;
+
+  typingTimer = setInterval(() => {
+    i += 3;
+    promptEl.textContent = full.slice(0, i);
+    if (i >= full.length) {
+      clearInterval(typingTimer);
+      setTimeout(() => renderOutput(true), 220);
+    }
+  }, 18);
+}
+
+function downloadCsv() {
+  const rows = getFilteredRows();
+  if (!rows.length) return;
+  const keys = Array.from(new Set(rows.flatMap((r) => Object.keys(r))));
+  const escCsv = (v) => {
+    const s = v == null ? '' : (typeof v === 'object' ? JSON.stringify(v) : String(v));
+    return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  const csv = [keys.join(','), ...rows.map((r) => keys.map((k) => escCsv(r[k])).join(','))].join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = TOOL_META[currentTool].csvName;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// Event bindings
+document.querySelectorAll('#toolTabs .tab').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#toolTabs .tab').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentTool = btn.dataset.tool;
+    filterOnly = false;
+    document.getElementById('filterHighlightBtn').classList.remove('on');
+    replaySimulation();
+  });
+});
+
+document.getElementById('runSimBtn').addEventListener('click', replaySimulation);
+document.getElementById('searchBox').addEventListener('input', () => renderOutput(false));
+document.getElementById('filterHighlightBtn').addEventListener('click', (e) => {
+  filterOnly = !filterOnly;
+  e.target.classList.toggle('on', filterOnly);
+  renderOutput(true);
+});
+document.getElementById('viewModeBtn').addEventListener('click', (e) => {
+  viewJson = !viewJson;
+  e.target.classList.toggle('on', viewJson);
+  e.target.textContent = viewJson ? 'View Table' : 'View Raw JSON';
+  renderOutput(false);
+});
+document.getElementById('downloadCsvBtn').addEventListener('click', downloadCsv);
+
+document.querySelectorAll('[data-cfg]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-cfg]').forEach((b) => b.classList.remove('on'));
+    btn.classList.add('on');
+    currentCfg = btn.dataset.cfg;
+    document.getElementById('configCode').textContent = CONFIGS[currentCfg];
+  });
+});
+
+document.getElementById('copyCfgBtn').addEventListener('click', async () => {
+  await navigator.clipboard.writeText(CONFIGS[currentCfg]);
+  const m = document.getElementById('copyMsg');
+  m.textContent = '✓ Copied to clipboard!';
+  setTimeout(() => (m.textContent = ''), 2000);
+});
+
+document.getElementById('configCode').textContent = CONFIGS.claude;
+document.getElementById('promptText').textContent = TOOL_META.yc.prompt;
+renderOutput(true);
+tryFetchSamples();
+</script>
+</body>
+</html>

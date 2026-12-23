@@ -1,0 +1,937 @@
+[
+  {
+    "domain": "jococups.com",
+    "url": "https://jococups.com/usa/",
+    "storeName": "JOCO Cups USA | Glass Reusable Coffee Cups",
+    "title": "JOCO Cups USA | Reusable Coffee Cups",
+    "description": "Joco creates experience-enhancing and eco-innovative, reusable drinking vessels – the smartest choice for people and the planet. Reusable coffee cups that fight plastic and single use waste.",
+    "websiteReachable": true,
+    "pagesCrawled": 5,
+    "platform": "WooCommerce",
+    "myshopifyDomain": null,
+    "isShopifyPlus": false,
+    "storeCountry": null,
+    "address": null,
+    "currency": "AUD",
+    "themeName": null,
+    "primaryEmail": "customercare@jococups.com",
+    "emails": [
+      "customercare@jococups.com",
+      "sales@jococups.com"
+    ],
+    "phones": [],
+    "instagramUrl": "https://instagram.com/jococups",
+    "tiktokUrl": null,
+    "facebookUrl": "https://facebook.com/jococups",
+    "pinterestUrl": null,
+    "youtubeUrl": null,
+    "twitterUrl": null,
+    "linkedinUrl": null,
+    "detectedApps": [
+      "Meta Pixel",
+      "Google Tag Manager",
+      "Google Analytics 4 / Ads",
+      "Hotjar"
+    ],
+    "emailSmsApps": [],
+    "reviewApp": null,
+    "subscriptionApp": null,
+    "helpdeskApp": null,
+    "bnplProviders": [],
+    "adPixels": [
+      "Meta Pixel",
+      "Google Tag Manager",
+      "Google Analytics 4 / Ads",
+      "Hotjar"
+    ],
+    "installedWpPlugins": [
+      "instagram-feed",
+      "woo-extra-flat-rate",
+      "easy-video-player",
+      "menu-image",
+      "wp-store-locator",
+      "woocommerce-variation-swatches-and-photos",
+      "woocommerce",
+      "gravityforms",
+      "woocommerce-additional-variation-images",
+      "facebook-for-woocommerce",
+      "jetpack",
+      "akismet"
+    ],
+    "sampledProductsCount": 20,
+    "minProductPrice": 6.25,
+    "maxProductPrice": 59.95,
+    "avgProductPrice": 24.31,
+    "medianProductPrice": 14.75,
+    "productTypes": [
+      "Insulated Bottles",
+      "Bottles",
+      "Artist Series",
+      "Accessories",
+      "Accessories Landing",
+      "Utility Lids",
+      "Straws",
+      "Lids"
+    ],
+    "topVendors": [],
+    "sampleProducts": [
+      "Active Flask Utility Insulated 16oz (54.95)",
+      "Active Flask Utility Insulated 12oz (49.95)",
+      "Active Flask 17oz (59.95)",
+      "Joco Cup Utility 16oz (41.95)"
+    ],
+    "latestProductPublishedAt": null,
+    "mxValid": true,
+    "emailProvider": "Custom SMTP",
+    "scrapedAt": "2026-12-23T12:49:13.832Z"
+  },
+  {
+    "domain": "houseofmalt.co.uk",
+    "url": "https://www.houseofmalt.co.uk/",
+    "storeName": "House of Malt",
+    "title": "House of Malt | Single Malt Whisky, Gin, Vodka, Rum and Fine Spirits",
+    "description": "House of Malt Independent Spirits Specialists. Express UK Wide Delivery. Huge Range of Whisky, Vodka, Rum & Fine Spirits. Free Shipping on Orders Over £99.",
+    "websiteReachable": true,
+    "pagesCrawled": 5,
+    "platform": "WooCommerce",
+    "myshopifyDomain": null,
+    "isShopifyPlus": false,
+    "storeCountry": null,
+    "address": null,
+    "currency": "GBP",
+    "themeName": null,
+    "primaryEmail": "hello@houseofmalt.co.uk",
+    "emails": [
+      "hello@houseofmalt.co.uk",
+      "sales@houseofmalt.co.uk"
+    ],
+    "phones": [
+      "01228658422"
+    ],
+    "instagramUrl": "https://www.instagram.com/houseofmalt",
+    "tiktokUrl": null,
+    "facebookUrl": "https://www.facebook.com/houseofmalt.co.uk",
+    "pinterestUrl": null,
+    "youtubeUrl": "https://www.youtube.com/channel/UC2ywIyHg3NX5FeeKH-bjZyQ",
+    "twitterUrl": "https://x.com/house_of_malt",
+    "linkedinUrl": null,
+    "detectedApps": [
+      "Omnisend"
+    ],
+    "emailSmsApps": [
+      "Omnisend"
+    ],
+    "reviewApp": null,
+    "subscriptionApp": null,
+    "helpdeskApp": null,
+    "bnplProviders": [],
+    "adPixels": [],
+    "installedWpPlugins": [
+      "omnisend-connect",
+      "complianz-gdpr-premium",
+      "perfect-woocommerce-brands",
+      "woocommerce",
+      "storefront-mega-menus",
+      "pixel-manager-pro-for-woocommerce",
+      "woocommerce-smart-coupons"
+    ],
+    "sampledProductsCount": 20,
+    "minProductPrice": 4.9,
+    "maxProductPrice": 143.95,
+    "avgProductPrice": 57.95,
+    "medianProductPrice": 47.95,
+    "productTypes": [
+      "Highland Whisky",
+      "Scotch Whisky",
+      "Single Malt Whisky",
+      "Glassware and Gifts",
+      "Top Selling Loss Leaders",
+      "Islay Whisky",
+      "Gin",
+      "Spirits and Liqueurs"
+    ],
+    "topVendors": [],
+    "sampleProducts": [
+      "Glengoyne 12 Year Old Highland Single Malt Scotch Whisky 70cl (41.95)",
+      "Glencairn Crystal Whisky Tasting Glass With House of Malt Engraving (4.90)",
+      "Oban 14 Year Old Highland Single Malt Scotch Whisky 70cl (86.99)",
+      "Bunnahabhain 18 Year Old Islay Single Malt Scotch Whisky 70cl (143.95)"
+    ],
+    "latestProductPublishedAt": null,
+    "mxValid": true,
+    "emailProvider": "Microsoft 365",
+    "scrapedAt": "2026-12-23T12:49:14.126Z"
+  },
+  {
+    "domain": "claudiapearson.com",
+    "url": "https://claudiapearson.com/",
+    "storeName": "Claudia Pearson Art",
+    "title": "Claudia Pearson Art",
+    "description": "Cotton tea towels, tote bags and home accessories designed in Brooklyn and handmade in USA. Woman owned small business.",
+    "websiteReachable": true,
+    "pagesCrawled": 5,
+    "platform": "WooCommerce",
+    "myshopifyDomain": null,
+    "isShopifyPlus": false,
+    "storeCountry": null,
+    "address": null,
+    "currency": "USD",
+    "themeName": null,
+    "primaryEmail": "studio@claudiapearson.com",
+    "emails": [
+      "studio@claudiapearson.com"
+    ],
+    "phones": [],
+    "instagramUrl": "https://www.instagram.com/claudiaillustration",
+    "tiktokUrl": null,
+    "facebookUrl": null,
+    "pinterestUrl": "https://www.pinterest.com/claudiagpearson",
+    "youtubeUrl": null,
+    "twitterUrl": null,
+    "linkedinUrl": null,
+    "detectedApps": [
+      "PayPal"
+    ],
+    "emailSmsApps": [],
+    "reviewApp": null,
+    "subscriptionApp": null,
+    "helpdeskApp": null,
+    "bnplProviders": [
+      "PayPal"
+    ],
+    "adPixels": [],
+    "installedWpPlugins": [
+      "bb-plugin",
+      "woocommerce-paypal-payments",
+      "woocommerce",
+      "ajax-search-for-woocommerce",
+      "flexible-shipping",
+      "wp-menu-cart-pro",
+      "bbpowerpack",
+      "woocommerce-payments",
+      "woocommerce-table-rate-shipping",
+      "jetpack",
+      "megamenu",
+      "bb-ultimate-addon",
+      "gravityforms",
+      "akismet"
+    ],
+    "sampledProductsCount": 18,
+    "minProductPrice": 19,
+    "maxProductPrice": 150,
+    "avgProductPrice": 83.5,
+    "medianProductPrice": 75.5,
+    "productTypes": [
+      "Accessories",
+      "New York",
+      "Totes",
+      "Tea Towels",
+      "PAINTINGS",
+      "WALL ART",
+      "DRINKWARE + TRAYS",
+      "HOME + ART"
+    ],
+    "topVendors": [],
+    "sampleProducts": [
+      "Seasons Greetings Everyday Tote (26.00)",
+      "Bodega Cat Everyday Tote (26.00)",
+      "New York Map Tea Towel (22.00)",
+      "Seasons Greetings Tea Towel (22.00)"
+    ],
+    "latestProductPublishedAt": null,
+    "mxValid": true,
+    "emailProvider": "Google Workspace",
+    "scrapedAt": "2026-12-23T12:49:14.805Z"
+  },
+  {
+    "domain": "offermanwoodshop.com",
+    "url": "https://offermanwoodshop.com/",
+    "storeName": "Offerman Woodshop",
+    "title": "Offerman Woodshop - Handmade Products & Custom Fine Furniture",
+    "description": "Founded by Nick Offerman, we are a Los Angeles based woodworking collective specialising in Custom Fine Furniture, Live-Edge Slabs, Canoes and bespoke projects.",
+    "websiteReachable": true,
+    "pagesCrawled": 5,
+    "platform": "WooCommerce",
+    "myshopifyDomain": null,
+    "isShopifyPlus": false,
+    "storeCountry": null,
+    "address": null,
+    "currency": "USD",
+    "themeName": null,
+    "primaryEmail": null,
+    "emails": [],
+    "phones": [],
+    "instagramUrl": "https://www.instagram.com/offermanwoodshop",
+    "tiktokUrl": null,
+    "facebookUrl": "https://www.facebook.com/OffermanWoodshop",
+    "pinterestUrl": null,
+    "youtubeUrl": "https://www.youtube.com/channel/UC3aH8aqS55yM9r_-Dc65HfA",
+    "twitterUrl": "https://twitter.com/offerman_shop",
+    "linkedinUrl": null,
+    "detectedApps": [
+      "Mailchimp",
+      "Google Analytics 4 / Ads"
+    ],
+    "emailSmsApps": [
+      "Mailchimp"
+    ],
+    "reviewApp": null,
+    "subscriptionApp": null,
+    "helpdeskApp": null,
+    "bnplProviders": [],
+    "adPixels": [
+      "Google Analytics 4 / Ads"
+    ],
+    "installedWpPlugins": [
+      "formidable",
+      "woocommerce",
+      "wc-variations-radio-buttons",
+      "woocommerce-payments",
+      "woocommerce-google-analytics-integration",
+      "woocommerce-product-addons",
+      "mailchimp-for-woocommerce",
+      "google-listings-and-ads"
+    ],
+    "sampledProductsCount": 20,
+    "minProductPrice": 5,
+    "maxProductPrice": 555,
+    "avgProductPrice": 84.55,
+    "medianProductPrice": 22.5,
+    "productTypes": [
+      "Accounting_OWS",
+      "Hearth",
+      "Hearth &amp; Home",
+      "Kindlin’",
+      "Clothing",
+      "Shop Fashion",
+      "Caps",
+      "Cards"
+    ],
+    "topVendors": [],
+    "sampleProducts": [
+      "Desktop Cubby Bookshelf (555.00)",
+      "Foul Ball Heavyweight Hoodie (110.00)",
+      "Foul Ball Slack Fit Hat (40.00)",
+      "Fireside Peace, Love & Joy Holiday Card (20.00)"
+    ],
+    "latestProductPublishedAt": null,
+    "mxValid": true,
+    "emailProvider": "Google Workspace",
+    "scrapedAt": "2026-12-23T12:49:15.320Z"
+  },
+  {
+    "domain": "oseamalibu.com",
+    "url": "https://oseamalibu.com/",
+    "storeName": "OSEA® Malibu",
+    "title": "OSEA® Malibu | Vegan Seaweed Skincare & Body Care",
+    "description": "Clean, cruelty-free, vegan skincare & body care made with organic ingredients. Family-owned with a mission to create skincare that respects the natural world.",
+    "websiteReachable": true,
+    "pagesCrawled": 5,
+    "platform": "Shopify",
+    "myshopifyDomain": "osea-malibu.myshopify.com",
+    "isShopifyPlus": false,
+    "storeCountry": "US",
+    "address": null,
+    "currency": "USD",
+    "themeName": "Ocean",
+    "primaryEmail": "support@oseamalibu.com",
+    "emails": [
+      "support@oseamalibu.com",
+      "skincarestudio@oseamalibu.com",
+      "wholesalesupport@oseamalibu.com",
+      "rachel@oseamalibu.com",
+      "careers@oseamalibu.com"
+    ],
+    "phones": [
+      "3103610547",
+      "18882824264"
+    ],
+    "instagramUrl": "https://instagram.com/oseamalibu",
+    "tiktokUrl": "https://www.tiktok.com/@oseamalibu",
+    "facebookUrl": "https://www.facebook.com/oseamalibu",
+    "pinterestUrl": "https://www.pinterest.com/oseamalibu",
+    "youtubeUrl": null,
+    "twitterUrl": null,
+    "linkedinUrl": null,
+    "detectedApps": [
+      "Klaviyo",
+      "Postscript",
+      "Okendo",
+      "Stamped.io",
+      "Gorgias",
+      "Shop Pay"
+    ],
+    "emailSmsApps": [
+      "Klaviyo",
+      "Postscript"
+    ],
+    "reviewApp": "Okendo",
+    "subscriptionApp": null,
+    "helpdeskApp": "Gorgias",
+    "bnplProviders": [
+      "Shop Pay"
+    ],
+    "adPixels": [],
+    "installedWpPlugins": [],
+    "sampledProductsCount": 30,
+    "minProductPrice": 12,
+    "maxProductPrice": 162,
+    "avgProductPrice": 55.79,
+    "medianProductPrice": 41,
+    "productTypes": [
+      "Free Gift",
+      "Loop Free Gift",
+      "Sample",
+      "Body Care",
+      "Face Set",
+      "Body Care Set",
+      "Fragrance",
+      "Face + Body Set"
+    ],
+    "topVendors": [
+      "OSEA",
+      "OSEA Malibu",
+      "Osea Malibu",
+      "OSEA® Malibu"
+    ],
+    "sampleProducts": [
+      "TikTok Free Gift - Undaria Algae™ Body Wash",
+      "Free Deluxe Sample - Salts of the Earth Body Scrub Travel Size",
+      "Undaria Algae™ Body Wash Travel Size (12.00)",
+      "Undaria Algae™ Body Oil Travel Size (16.00)"
+    ],
+    "latestProductPublishedAt": "2026-12-08T18:32:43.000Z",
+    "mxValid": true,
+    "emailProvider": "Google Workspace",
+    "scrapedAt": "2026-12-23T11:52:38.020Z"
+  },
+  {
+    "domain": "kosas.com",
+    "url": "https://kosas.com/",
+    "storeName": "Kosas Cosmetics",
+    "title": "Kosas Cosmetics - 100% Makeup. 100% Skincare.",
+    "description": "Easy, weightless clean formulas that blur the lines between makeup and skincare for a healthy, flattering look.",
+    "websiteReachable": true,
+    "pagesCrawled": 5,
+    "platform": "Shopify",
+    "myshopifyDomain": "kosas-cosmetics.myshopify.com",
+    "isShopifyPlus": false,
+    "storeCountry": "US",
+    "address": null,
+    "currency": "USD",
+    "themeName": "Kosas",
+    "primaryEmail": "letschat@kosas.com",
+    "emails": [
+      "letschat@kosas.com"
+    ],
+    "phones": [],
+    "instagramUrl": "https://www.instagram.com/kosas",
+    "tiktokUrl": "https://www.tiktok.com/@kosas",
+    "facebookUrl": "https://www.facebook.com/kosascosmetics",
+    "pinterestUrl": null,
+    "youtubeUrl": "https://www.youtube.com/c/kosascosmetics",
+    "twitterUrl": null,
+    "linkedinUrl": null,
+    "detectedApps": [
+      "Klaviyo",
+      "Okendo",
+      "Gorgias",
+      "Microsoft Clarity"
+    ],
+    "emailSmsApps": [
+      "Klaviyo"
+    ],
+    "reviewApp": "Okendo",
+    "subscriptionApp": null,
+    "helpdeskApp": "Gorgias",
+    "bnplProviders": [],
+    "adPixels": [
+      "Microsoft Clarity"
+    ],
+    "installedWpPlugins": [],
+    "sampledProductsCount": 30,
+    "minProductPrice": 10,
+    "maxProductPrice": 210,
+    "avgProductPrice": 51.74,
+    "medianProductPrice": 45,
+    "productTypes": [
+      "foundation",
+      "Bundle Builder",
+      "Bundle",
+      "set",
+      "GWP",
+      "Bag",
+      "skincare",
+      "tools"
+    ],
+    "topVendors": [
+      "Kosas Cosmetics"
+    ],
+    "sampleProducts": [
+      "Peptide Stack -PRELAUNCH (40.00)",
+      "Build-Your-Own Kosas Kit",
+      "Tinted Skincare Lineup™ Set",
+      "Brighten + Blur Set (35.00)"
+    ],
+    "latestProductPublishedAt": "2026-12-21T19:12:09.000Z",
+    "mxValid": true,
+    "emailProvider": "Google Workspace",
+    "scrapedAt": "2026-12-23T11:52:38.033Z"
+  },
+  {
+    "domain": "kyliecosmetics.com",
+    "url": "https://kyliecosmetics.com/",
+    "storeName": "Kylie Cosmetics",
+    "title": "Kylie Cosmetics by Kylie Jenner | Kylie Jenner Fragrances | Kylie Skin",
+    "description": "Shop Kylie Cosmetics by Kylie Jenner, Kylie Jenner Fragrances and Kylie Skin featuring award-winning makeup, fragrance, and skincare that&#39;s clean, vegan, cruelty-free, and dermatologist-tested.",
+    "websiteReachable": true,
+    "pagesCrawled": 4,
+    "platform": "Shopify",
+    "myshopifyDomain": "kylie-jenner-us.myshopify.com",
+    "isShopifyPlus": false,
+    "storeCountry": "US",
+    "address": null,
+    "currency": "USD",
+    "themeName": "KYLIE",
+    "primaryEmail": "customerservice@kyliecosmetics.com",
+    "emails": [
+      "customerservice@kyliecosmetics.com"
+    ],
+    "phones": [
+      "+8335459543",
+      "+18335459543"
+    ],
+    "instagramUrl": "https://www.instagram.com/kyliecosmetics",
+    "tiktokUrl": "https://www.tiktok.com/@kyliecosmetics",
+    "facebookUrl": "https://www.facebook.com/KylieCosmetics",
+    "pinterestUrl": null,
+    "youtubeUrl": null,
+    "twitterUrl": "https://twitter.com/kyliecosmetics",
+    "linkedinUrl": null,
+    "detectedApps": [
+      "Klaviyo",
+      "Attentive",
+      "Yotpo",
+      "ReCharge",
+      "Klarna",
+      "Afterpay",
+      "Google Tag Manager"
+    ],
+    "emailSmsApps": [
+      "Klaviyo",
+      "Attentive"
+    ],
+    "reviewApp": "Yotpo",
+    "subscriptionApp": "ReCharge",
+    "helpdeskApp": null,
+    "bnplProviders": [
+      "Klarna",
+      "Afterpay"
+    ],
+    "adPixels": [
+      "Google Tag Manager"
+    ],
+    "installedWpPlugins": [],
+    "sampledProductsCount": 30,
+    "minProductPrice": 1,
+    "maxProductPrice": 260.1,
+    "avgProductPrice": 55.02,
+    "medianProductPrice": 25,
+    "productTypes": [
+      "Set",
+      "Sample",
+      "Bundle"
+    ],
+    "topVendors": [
+      "kylie-fragrance",
+      "kylie-samples",
+      "kylie-cosmetics"
+    ],
+    "sampleProducts": [
+      "Cosmic Kylie Jenner Mini & Pen Spray Gift Set (29.00)",
+      "Cosmic Kylie Jenner 30ml & Mini Kylash Gift Set (50.00)",
+      "Cosmic Kylie Jenner & Intense Pen Spray Gift Set (39.00)",
+      "Mood Stones Fold-Over Pouch (25.00)"
+    ],
+    "latestProductPublishedAt": "2026-12-23T05:00:30.000Z",
+    "mxValid": true,
+    "emailProvider": "Google Workspace",
+    "scrapedAt": "2026-12-23T11:52:38.311Z"
+  },
+  {
+    "domain": "beardbrand.com",
+    "url": "https://www.beardbrand.com/",
+    "storeName": "Beardbrand",
+    "title": "Beard Products – Beardbrand",
+    "description": "Simplify your grooming routine. Versatile beard, hair, and skin products for men. Invest in yourself and Keep on Growing.",
+    "websiteReachable": true,
+    "pagesCrawled": 3,
+    "platform": "Shopify",
+    "myshopifyDomain": "beardbrand.myshopify.com",
+    "isShopifyPlus": false,
+    "storeCountry": "US",
+    "address": null,
+    "currency": "USD",
+    "themeName": "Split",
+    "primaryEmail": "support@beardbrand.com",
+    "emails": [
+      "support@beardbrand.com"
+    ],
+    "phones": [],
+    "instagramUrl": "https://www.instagram.com/beardbrand",
+    "tiktokUrl": "https://www.tiktok.com/@beardbrand",
+    "facebookUrl": "https://www.facebook.com/beardbrand",
+    "pinterestUrl": null,
+    "youtubeUrl": null,
+    "twitterUrl": "https://www.twitter.com/beardbrand",
+    "linkedinUrl": null,
+    "detectedApps": [
+      "Klaviyo",
+      "Judge.me",
+      "Richpanel"
+    ],
+    "emailSmsApps": [
+      "Klaviyo"
+    ],
+    "reviewApp": "Judge.me",
+    "subscriptionApp": null,
+    "helpdeskApp": "Richpanel",
+    "bnplProviders": [],
+    "adPixels": [],
+    "installedWpPlugins": [],
+    "sampledProductsCount": 30,
+    "minProductPrice": 12,
+    "maxProductPrice": 170,
+    "avgProductPrice": 49.59,
+    "medianProductPrice": 39,
+    "productTypes": [
+      "Bundles",
+      "Beard Oil",
+      "Eau de Parfum",
+      "Alliance",
+      "Sea Salt Spray",
+      "Deodorant",
+      "Utility Bar",
+      "Mustache Wax"
+    ],
+    "topVendors": [
+      "Beardbrand"
+    ],
+    "sampleProducts": [
+      "Bold Fortune Classic Beard Bundle (119.85)",
+      "Old Money Classic Beard Bundle (109.65)",
+      "Tree Ranger Classic Beard Bundle (109.65)",
+      "Temple Smoke Classic Beard Bundle (109.65)"
+    ],
+    "latestProductPublishedAt": "2026-11-11T17:33:08.000Z",
+    "mxValid": true,
+    "emailProvider": "Google Workspace",
+    "scrapedAt": "2026-12-23T11:52:27.407Z"
+  },
+  {
+    "domain": "allbirds.com",
+    "url": "https://www.allbirds.com/",
+    "storeName": "Allbirds",
+    "title": "Allbirds: Comfortable, Sustainable Shoes & Apparel",
+    "description": "Allbirds: The world’s most comfortable shoes, flats, and clothing made with natural materials like merino wool and eucalyptus. FREE shipping & returns.",
+    "websiteReachable": true,
+    "pagesCrawled": 4,
+    "platform": "Shopify",
+    "myshopifyDomain": "weareallbirds.myshopify.com",
+    "isShopifyPlus": false,
+    "storeCountry": "US",
+    "address": null,
+    "currency": "USD",
+    "themeName": "allbirds-theme",
+    "primaryEmail": "help@allbirds.com",
+    "emails": [
+      "help@allbirds.com"
+    ],
+    "phones": [],
+    "instagramUrl": "https://www.instagram.com/allbirds",
+    "tiktokUrl": "https://www.tiktok.com/@weareallbirds",
+    "facebookUrl": "https://www.facebook.com/weareallbirds",
+    "pinterestUrl": "http://pinterest.com/weareallbirds",
+    "youtubeUrl": "https://www.youtube.com/channel/UCnGErLCau5qNJ0Xwe6uEyTw",
+    "twitterUrl": "https://twitter.com/allbirds",
+    "linkedinUrl": null,
+    "detectedApps": [
+      "Attentive",
+      "Google Tag Manager",
+      "Triple Whale"
+    ],
+    "emailSmsApps": [
+      "Attentive"
+    ],
+    "reviewApp": null,
+    "subscriptionApp": null,
+    "helpdeskApp": null,
+    "bnplProviders": [],
+    "adPixels": [
+      "Google Tag Manager",
+      "Triple Whale"
+    ],
+    "installedWpPlugins": [],
+    "sampledProductsCount": 30,
+    "minProductPrice": 8,
+    "maxProductPrice": 130,
+    "avgProductPrice": 72.43,
+    "medianProductPrice": 90,
+    "productTypes": [
+      "Apparel",
+      "Shoes",
+      "Socks",
+      "Accessories"
+    ],
+    "topVendors": [
+      "Allbirds"
+    ],
+    "sampleProducts": [
+      "Anytime No Show Heel Grip Sock - Blizzard (14.00)",
+      "Allbirds Wool Slipper - Light Tan (30.00)",
+      "Anytime No Show Sock - Rugged Beige (14.00)",
+      "Women's Wool Runner Mizzles - Light Grey (Natural White Sole) - 1 (62.00)"
+    ],
+    "latestProductPublishedAt": "2026-12-22T16:54:37.000Z",
+    "mxValid": true,
+    "emailProvider": "Microsoft 365",
+    "scrapedAt": "2026-12-23T11:52:27.752Z"
+  },
+  {
+    "domain": "brooklinen.com",
+    "url": "https://www.brooklinen.com/",
+    "storeName": "Brooklinen",
+    "title": "Luxury Bedding, Sheets & Comforters Online | Brooklinen",
+    "description": "Discover Brooklinen’s premium bedding collection. Shop soft sheets, cozy comforters, and soft & firm supportive pillows designed for the best night’s sleep.",
+    "websiteReachable": true,
+    "pagesCrawled": 3,
+    "platform": "Shopify",
+    "myshopifyDomain": "brooklinen2.myshopify.com",
+    "isShopifyPlus": false,
+    "storeCountry": "US",
+    "address": null,
+    "currency": "USD",
+    "themeName": "Dawn",
+    "primaryEmail": "hello@brooklinen.com",
+    "emails": [
+      "hello@brooklinen.com"
+    ],
+    "phones": [],
+    "instagramUrl": "https://www.instagram.com/brooklinen",
+    "tiktokUrl": "https://www.tiktok.com/@brooklinen",
+    "facebookUrl": "https://www.facebook.com/Brooklinen",
+    "pinterestUrl": "https://www.pinterest.com/brooklinen",
+    "youtubeUrl": "https://www.youtube.com/c/Brooklinen",
+    "twitterUrl": "https://x.com/brooklinen",
+    "linkedinUrl": null,
+    "detectedApps": [
+      "Attentive",
+      "Yotpo",
+      "Google Analytics 4 / Ads",
+      "Elevar"
+    ],
+    "emailSmsApps": [
+      "Attentive"
+    ],
+    "reviewApp": "Yotpo",
+    "subscriptionApp": null,
+    "helpdeskApp": null,
+    "bnplProviders": [],
+    "adPixels": [
+      "Google Analytics 4 / Ads",
+      "Elevar"
+    ],
+    "installedWpPlugins": [],
+    "sampledProductsCount": 30,
+    "minProductPrice": 11.6,
+    "maxProductPrice": 269,
+    "avgProductPrice": 102.13,
+    "medianProductPrice": 56.4,
+    "productTypes": [
+      "Towels",
+      "Blankets",
+      "Pillow Covers",
+      "Shams",
+      "Bedding",
+      "Quilt",
+      "Comforters",
+      "Pillowcases"
+    ],
+    "topVendors": [
+      "Brooklinen"
+    ],
+    "sampleProducts": [
+      "Pride Stripe Beach Towel - Last Call (41.40)",
+      "Multi Stripe Knit Throw - Last Call (113.40)",
+      "Dandelion Lumbar Pillow Cover - Last Call (53.40)",
+      "Pop Check Sham Set - Last Call (22.25)"
+    ],
+    "latestProductPublishedAt": "2026-12-18T11:05:15.000Z",
+    "mxValid": true,
+    "emailProvider": "Mimecast",
+    "scrapedAt": "2026-12-23T11:52:28.267Z"
+  },
+  {
+    "domain": "nalgene.com",
+    "url": "https://nalgene.com/",
+    "storeName": "Nalgene",
+    "title": "Nalgene – The original water bottle. BPA Free.",
+    "description": "Nalgene has a water bottle for every lifestyle and every adventure. BPA free, durable and dishwasher safe.",
+    "websiteReachable": true,
+    "pagesCrawled": 5,
+    "platform": "WooCommerce",
+    "myshopifyDomain": null,
+    "isShopifyPlus": false,
+    "storeCountry": null,
+    "address": null,
+    "currency": "USD",
+    "themeName": null,
+    "primaryEmail": null,
+    "emails": [],
+    "phones": [
+      "1-844-625-4365",
+      "1-844-625-4363"
+    ],
+    "instagramUrl": "https://www.instagram.com/nalgene",
+    "tiktokUrl": "https://www.tiktok.com/@nalgene",
+    "facebookUrl": "https://www.facebook.com/nalgene",
+    "pinterestUrl": "https://www.pinterest.com/nalgene",
+    "youtubeUrl": "https://www.youtube.com/@nalgeneoutdoor",
+    "twitterUrl": "https://x.com/nalgene",
+    "linkedinUrl": null,
+    "detectedApps": [
+      "PayPal",
+      "Google Tag Manager"
+    ],
+    "emailSmsApps": [],
+    "reviewApp": null,
+    "subscriptionApp": null,
+    "helpdeskApp": null,
+    "bnplProviders": [
+      "PayPal"
+    ],
+    "adPixels": [
+      "Google Tag Manager"
+    ],
+    "installedWpPlugins": [
+      "instagram-feed-pro",
+      "woocommerce-paypal-payments",
+      "kount-fraud-prevention",
+      "nalgene-customizer",
+      "smart-archive-wc",
+      "vital-message-bar-master",
+      "woocommerce-back-in-stock-notifications",
+      "elasticpress",
+      "vital-theme-modifications",
+      "woo-discount-rules-pro",
+      "woocommerce",
+      "woo-discount-rules",
+      "woo-variation-swatches",
+      "datalayer-for-woocommerce",
+      "simple-cloudflare-turnstile",
+      "wp-rocket",
+      "gravityforms"
+    ],
+    "sampledProductsCount": 20,
+    "minProductPrice": 4.41,
+    "maxProductPrice": 99.99,
+    "avgProductPrice": 19.17,
+    "medianProductPrice": 17.64,
+    "productTypes": [
+      "By Shape",
+      "By Size",
+      "Collections",
+      "Water Bottles",
+      "Accessories",
+      "Stickers",
+      "Everyday",
+      "Customizer Caps"
+    ],
+    "topVendors": [],
+    "sampleProducts": [
+      "32oz Wide Mouth Mythical Creatures Bottle (18.99)",
+      "Four Wheeling Sticker (5.00)",
+      "Geyser Outdoor Clean Kit Sponges (14.99)",
+      "Geyser Outdoor Clean Kit (99.99)"
+    ],
+    "latestProductPublishedAt": null,
+    "mxValid": true,
+    "emailProvider": "Proofpoint",
+    "scrapedAt": "2026-12-23T11:52:31.239Z"
+  },
+  {
+    "domain": "necessaire.com",
+    "url": "https://necessaire.com/",
+    "storeName": "Nécessaire",
+    "title": "Nécessaire",
+    "description": "At Nécessaire, we believe in less but better. We design the personal care we need - The Necessary™ - that supports our health and wellness. We are Climate Neutral Certified, Plastic Neutral Certified and a 1% For The Planet Member. Free shipping | Free returns. #careforyourbody #careforyourplanet #necessaire.",
+    "websiteReachable": true,
+    "pagesCrawled": 5,
+    "platform": "Shopify",
+    "myshopifyDomain": "necessaireinc.myshopify.com",
+    "isShopifyPlus": false,
+    "storeCountry": "US",
+    "address": null,
+    "currency": "USD",
+    "themeName": "Nécessaire",
+    "primaryEmail": "team@necessaire.com",
+    "emails": [
+      "team@necessaire.com"
+    ],
+    "phones": [],
+    "instagramUrl": "https://www.instagram.com/necessaire",
+    "tiktokUrl": "https://www.tiktok.com/@necessaire",
+    "facebookUrl": "https://www.facebook.com/necessaireinc",
+    "pinterestUrl": null,
+    "youtubeUrl": null,
+    "twitterUrl": "https://twitter.com/necessaire",
+    "linkedinUrl": null,
+    "detectedApps": [
+      "Klaviyo",
+      "Okendo",
+      "Rebuy",
+      "Gorgias",
+      "Google Tag Manager",
+      "Microsoft Clarity"
+    ],
+    "emailSmsApps": [
+      "Klaviyo"
+    ],
+    "reviewApp": "Okendo",
+    "subscriptionApp": null,
+    "helpdeskApp": "Gorgias",
+    "bnplProviders": [],
+    "adPixels": [
+      "Google Tag Manager",
+      "Microsoft Clarity"
+    ],
+    "installedWpPlugins": [],
+    "sampledProductsCount": 30,
+    "minProductPrice": 24,
+    "maxProductPrice": 150,
+    "avgProductPrice": 52.9,
+    "medianProductPrice": 47.5,
+    "productTypes": [
+      "Hand",
+      "Sets",
+      "Body",
+      "Objects",
+      "Hair",
+      "Deodorant"
+    ],
+    "topVendors": [
+      "Nécessaire",
+      "Nécessaire, A Personal Care Company"
+    ],
+    "sampleProducts": [
+      "The Hand Duo Olibanum (66.00)",
+      "The Body Wash + The Body Exfoliator (63.00)",
+      "The Body Exfoliator | Physical + Chemical (35.00)",
+      "The Body Lotion Discovery Collection (60.00)"
+    ],
+    "latestProductPublishedAt": "2026-12-10T22:33:31.000Z",
+    "mxValid": true,
+    "emailProvider": "Google Workspace",
+    "scrapedAt": "2026-12-21T19:39:08.804Z"
+  }
+]

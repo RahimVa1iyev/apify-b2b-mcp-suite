@@ -9,7 +9,8 @@
   },
   "scripts": {
     "start": "node src/index.mjs",
-    "test:list": "node scripts/test-mcp-list.mjs"
+    "test:list": "node scripts/test-mcp-list.mjs",
+    "render:media": "node scripts/render-motion.mjs"
   },
   "keywords": [
     "mcp",

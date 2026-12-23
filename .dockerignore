@@ -1,0 +1,9 @@
+.git
+.github
+assets
+docs
+media-studio
+n8n-workflows
+samples
+node_modules
+npm-debug.log

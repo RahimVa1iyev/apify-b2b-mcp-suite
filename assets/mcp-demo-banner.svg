@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="Apify B2B MCP Suite Live Animated Demo">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="55%" stop-color="#070a14"/>
+      <stop offset="100%" stop-color="#0d1526"/>
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <radialGradient id="glowLeft" cx="15%" cy="15%" r="50%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRight" cx="88%" cy="85%" r="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="cardClip">
+      <rect x="2" y="2" width="956" height="436" rx="18"/>
+    </clipPath>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; }
+      .mono { font-family: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; }
+
+      @keyframes pulseDot {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
+      @keyframes blinkCursor {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+      @keyframes rowGlow1 {
+        0%, 24% { opacity: 1; }
+        25%, 99% { opacity: 0.78; }
+      }
+      @keyframes rowGlow2 {
+        0%, 24% { opacity: 0.78; }
+        25%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0.78; }
+      }
+      @keyframes rowGlow3 {
+        0%, 49% { opacity: 0.78; }
+        50%, 74% { opacity: 1; }
+        75%, 100% { opacity: 0.78; }
+      }
+      @keyframes rowGlow4 {
+        0%, 74% { opacity: 0.78; }
+        75%, 100% { opacity: 1; }
+      }
+      @keyframes activeBand {
+        0%, 22% { transform: translateY(0px); }
+        25%, 47% { transform: translateY(40px); }
+        50%, 72% { transform: translateY(80px); }
+        75%, 97% { transform: translateY(120px); }
+        100% { transform: translateY(0px); }
+      }
+      @keyframes progressScan {
+        0% { transform: scaleX(0.25); }
+        25% { transform: scaleX(0.5); }
+        50% { transform: scaleX(0.75); }
+        75% { transform: scaleX(1); }
+        100% { transform: scaleX(0.25); }
+      }
+      @keyframes dashFlow {
+        to { stroke-dashoffset: -48; }
+      }
+
+      .dot-live { animation: pulseDot 1.8s ease-in-out infinite; }
+      .cursor { animation: blinkCursor 1s step-end infinite; }
+      .r1 { animation: rowGlow1 6.4s ease-in-out infinite; }
+      .r2 { animation: rowGlow2 6.4s ease-in-out infinite; }
+      .r3 { animation: rowGlow3 6.4s ease-in-out infinite; }
+      .r4 { animation: rowGlow4 6.4s ease-in-out infinite; }
+      .active-band { animation: activeBand 6.4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+      .scan-bar { transform-origin: 28px 0px; animation: progressScan 6.4s ease-in-out infinite; }
+      .flow-line { stroke-dasharray: 8 8; animation: dashFlow 1.6s linear infinite; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Canvas Background -->
+    <rect x="0" y="0" width="960" height="440" fill="url(#bgGrad)"/>
+    <rect x="0" y="0" width="960" height="440" fill="url(#glowLeft)"/>
+    <rect x="0" y="0" width="960" height="440" fill="url(#glowRight)"/>
+
+    <!-- Subtle top window bar -->
+    <rect x="0" y="0" width="960" height="46" fill="#0f172a" fill-opacity="0.88"/>
+    <line x1="0" y1="46" x2="960" y2="46" stroke="#334155" stroke-opacity="0.5"/>
+    <circle cx="24" cy="23" r="6" fill="#ef4444"/>
+    <circle cx="44" cy="23" r="6" fill="#f59e0b"/>
+    <circle cx="64" cy="23" r="6" fill="#10b981"/>
+
+    <text x="92" y="27" class="sans" font-size="13" font-weight="600" fill="#cbd5e1">
+      Claude Desktop / Cursor  —  <tspan class="mono" fill="#7dd3fc">apify-b2b-mcp-suite</tspan>
+    </text>
+
+    <!-- Glama Badge -->
+    <rect x="652" y="11" width="166" height="24" rx="12" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-opacity="0.45"/>
+    <circle cx="667" cy="23" r="4" fill="#34d399" class="dot-live"/>
+    <text x="678" y="27" class="sans" font-size="11.5" font-weight="700" fill="#6ee7b7">Glama TDQS 4.6/5 (A)</text>
+
+    <rect x="828" y="11" width="110" height="24" rx="12" fill="#38bdf8" fill-opacity="0.14" stroke="#38bdf8" stroke-opacity="0.4"/>
+    <text x="883" y="27" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#7dd3fc">4 Live Tools</text>
+
+    <!-- Prompt Box -->
+    <rect x="28" y="64" width="904" height="48" rx="12" fill="#1e293b" fill-opacity="0.58" stroke="#6366f1" stroke-opacity="0.45"/>
+    <rect x="40" y="74" width="28" height="28" rx="7" fill="url(#accentBar)"/>
+    <text x="54" y="93" text-anchor="middle" class="sans" font-size="13" font-weight="800" fill="#ffffff">AI</text>
+    <text x="82" y="93" class="mono" font-size="13.5" fill="#f1f5f9">
+      "Find YC AI startups hiring now, verify MX emails, pull ATS pay bands &amp; Shopify apps"
+    </text>
+    <rect x="802" y="79" width="2.5" height="18" fill="#38bdf8" class="cursor"/>
+
+    <!-- Animated Progress Accent -->
+    <rect x="28" y="122" width="904" height="3" rx="1.5" fill="#1e293b"/>
+    <rect x="28" y="122" width="904" height="3" rx="1.5" fill="url(#accentBar)" class="scan-bar"/>
+
+    <!-- Tool Chips Row -->
+    <g transform="translate(28, 136)">
+      <rect x="0" y="0" width="216" height="34" rx="9" fill="#0f172a" stroke="#f97316" stroke-opacity="0.45"/>
+      <circle cx="16" cy="17" r="4" fill="#f97316"/>
+      <text x="28" y="21" class="mono" font-size="11.5" font-weight="600" fill="#e2e8f0">yc_startup_leads</text>
+      <text x="204" y="21" text-anchor="end" class="sans" font-size="11" font-weight="700" fill="#34d399">4.2s</text>
+
+      <rect x="229" y="0" width="216" height="34" rx="9" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.45"/>
+      <circle cx="245" cy="17" r="4" fill="#38bdf8"/>
+      <text x="257" y="21" class="mono" font-size="11.5" font-weight="600" fill="#e2e8f0">b2b_site_analyzer</text>
+      <text x="433" y="21" text-anchor="end" class="sans" font-size="11" font-weight="700" fill="#34d399">3.8s</text>
+
+      <rect x="458" y="0" width="216" height="34" rx="9" fill="#0f172a" stroke="#a855f7" stroke-opacity="0.45"/>
+      <circle cx="474" cy="17" r="4" fill="#a855f7"/>
+      <text x="486" y="21" class="mono" font-size="11.5" font-weight="600" fill="#e2e8f0">ats_career_jobs</text>
+      <text x="662" y="21" text-anchor="end" class="sans" font-size="11" font-weight="700" fill="#34d399">4.6s</text>
+
+      <rect x="687" y="0" width="217" height="34" rx="9" fill="#0f172a" stroke="#10b981" stroke-opacity="0.45"/>
+      <circle cx="703" cy="17" r="4" fill="#10b981"/>
+      <text x="715" y="21" class="mono" font-size="11.5" font-weight="600" fill="#e2e8f0">shopify_woo_leads</text>
+      <text x="892" y="21" text-anchor="end" class="sans" font-size="11" font-weight="700" fill="#34d399">5.1s</text>
+    </g>
+
+    <!-- Results Table Container -->
+    <rect x="28" y="184" width="904" height="196" rx="12" fill="#0f172a" fill-opacity="0.78" stroke="#334155" stroke-opacity="0.55"/>
+    <rect x="28" y="184" width="904" height="32" rx="12" fill="#1e293b" fill-opacity="0.8"/>
+    <rect x="28" y="204" width="904" height="12" fill="#1e293b" fill-opacity="0.8"/>
+
+    <text x="46" y="204" class="sans" font-size="10.5" font-weight="700" fill="#94a3b8" letter-spacing="0.8">ENTITY / DOMAIN</text>
+    <text x="276" y="204" class="sans" font-size="10.5" font-weight="700" fill="#94a3b8" letter-spacing="0.8">SOURCE</text>
+    <text x="424" y="204" class="sans" font-size="10.5" font-weight="700" fill="#94a3b8" letter-spacing="0.8">VERIFIED CONTACT / ROLE</text>
+    <text x="676" y="204" class="sans" font-size="10.5" font-weight="700" fill="#94a3b8" letter-spacing="0.8">DNS MX</text>
+    <text x="760" y="204" class="sans" font-size="10.5" font-weight="700" fill="#94a3b8" letter-spacing="0.8">SIGNAL / PRICE</text>
+
+    <!-- Active Animated Row Highlight Band -->
+    <g class="active-band">
+      <rect x="29" y="217" width="902" height="39" fill="#38bdf8" fill-opacity="0.08"/>
+      <rect x="29" y="217" width="3" height="39" fill="#38bdf8"/>
+    </g>
+
+    <!-- Row 1 -->
+    <g class="r1">
+      <line x1="28" y1="216" x2="932" y2="216" stroke="#334155" stroke-opacity="0.35"/>
+      <text x="46" y="236" class="sans" font-size="13" font-weight="700" fill="#f8fafc">GatherHQ <tspan class="mono" font-size="11" font-weight="400" fill="#64748b">gatherhq.com</tspan></text>
+      <rect x="276" y="222" width="96" height="21" rx="6" fill="#38bdf8" fill-opacity="0.15"/>
+      <text x="324" y="236" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#7dd3fc">YC Fall 2026</text>
+      <text x="424" y="236" class="mono" font-size="12" fill="#e2e8f0">support@gatherhq.com</text>
+      <rect x="676" y="222" width="56" height="21" rx="6" fill="#10b981" fill-opacity="0.18"/>
+      <text x="704" y="236" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#6ee7b7">MX ✓</text>
+      <text x="760" y="236" class="sans" font-size="12" font-weight="700" fill="#fcd34d">Ashby · 6 open roles</text>
+    </g>
+
+    <!-- Row 2 -->
+    <g class="r2">
+      <line x1="28" y1="256" x2="932" y2="256" stroke="#334155" stroke-opacity="0.35"/>
+      <text x="46" y="276" class="sans" font-size="13" font-weight="700" fill="#f8fafc">Anthropic <tspan class="mono" font-size="11" font-weight="400" fill="#64748b">Greenhouse</tspan></text>
+      <rect x="276" y="262" width="96" height="21" rx="6" fill="#a855f7" fill-opacity="0.18"/>
+      <text x="324" y="276" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#d8b4fe">Direct ATS</text>
+      <text x="424" y="276" class="sans" font-size="12" fill="#e2e8f0">Head of Strategy &amp; Ops</text>
+      <rect x="676" y="262" width="56" height="21" rx="6" fill="#10b981" fill-opacity="0.18"/>
+      <text x="704" y="276" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#6ee7b7">Live ✓</text>
+      <text x="760" y="276" class="sans" font-size="12" font-weight="700" fill="#34d399">$300K – $390K USD</text>
+    </g>
+
+    <!-- Row 3 -->
+    <g class="r3">
+      <line x1="28" y1="296" x2="932" y2="296" stroke="#334155" stroke-opacity="0.35"/>
+      <text x="46" y="316" class="sans" font-size="13" font-weight="700" fill="#f8fafc">Linear <tspan class="mono" font-size="11" font-weight="400" fill="#64748b">linear.app</tspan></text>
+      <rect x="276" y="302" width="96" height="21" rx="6" fill="#38bdf8" fill-opacity="0.15"/>
+      <text x="324" y="316" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#7dd3fc">B2B + Ashby</text>
+      <text x="424" y="316" class="mono" font-size="12" fill="#e2e8f0">hello@linear.app</text>
+      <rect x="676" y="302" width="56" height="21" rx="6" fill="#10b981" fill-opacity="0.18"/>
+      <text x="704" y="316" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#6ee7b7">MX ✓</text>
+      <text x="760" y="316" class="sans" font-size="12" font-weight="700" fill="#34d399">$172K – $220K USD</text>
+    </g>
+
+    <!-- Row 4 -->
+    <g class="r4">
+      <line x1="28" y1="336" x2="932" y2="336" stroke="#334155" stroke-opacity="0.35"/>
+      <text x="46" y="356" class="sans" font-size="13" font-weight="700" fill="#f8fafc">Osea Malibu <tspan class="mono" font-size="11" font-weight="400" fill="#64748b">oseamalibu.com</tspan></text>
+      <rect x="276" y="342" width="96" height="21" rx="6" fill="#10b981" fill-opacity="0.16"/>
+      <text x="324" y="356" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#6ee7b7">Shopify DTC</text>
+      <text x="424" y="356" class="sans" font-size="12" fill="#e2e8f0">6 Apps (Meta Pixel, Klaviyo)</text>
+      <rect x="676" y="342" width="56" height="21" rx="6" fill="#10b981" fill-opacity="0.18"/>
+      <text x="704" y="356" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#6ee7b7">MX ✓</text>
+      <text x="760" y="356" class="sans" font-size="12" font-weight="700" fill="#7dd3fc">$55.79 avg SKU</text>
+    </g>
+
+    <!-- Footer Architecture Flow -->
+    <g transform="translate(28, 396)">
+      <text x="0" y="18" class="sans" font-size="12" font-weight="600" fill="#94a3b8">Pure HTTP · Zero Headless Browsers · 372+ ATS Boards · 4 Free n8n JSONs</text>
+      <line x1="470" y1="14" x2="660" y2="14" stroke="#38bdf8" stroke-width="2" class="flow-line"/>
+      <text x="904" y="18" text-anchor="end" class="mono" font-size="12" font-weight="700" fill="#7dd3fc">apify.com/rahim_valiyev</text>
+    </g>
+  </g>
+
+  <!-- Crisp Outer Border -->
+  <rect x="1.5" y="1.5" width="957" height="437" rx="18" fill="none" stroke="url(#borderGrad)" stroke-width="2"/>
+</svg>

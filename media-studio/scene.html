@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1280, initial-scale=1.0" />
+<title>Apify B2B MCP Suite — Motion Demo</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #06080f;
+    color: #f8fafc;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono {
+    font-family: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  /* Stage & Ambient Background */
+  .stage {
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: radial-gradient(circle at 20% 20%, #0f172a 0%, #06080f 65%);
+  }
+  .grid-bg {
+    position: absolute;
+    inset: -40px;
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, black 35%, transparent 100%);
+  }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    pointer-events: none;
+  }
+  .orb-1 {
+    width: 520px; height: 520px;
+    background: rgba(99, 102, 241, 0.24);
+    top: -140px; left: -80px;
+  }
+  .orb-2 {
+    width: 480px; height: 480px;
+    background: rgba(16, 185, 129, 0.18);
+    bottom: -160px; right: -80px;
+  }
+  .orb-3 {
+    width: 360px; height: 360px;
+    background: rgba(56, 189, 248, 0.16);
+    top: 180px; left: 520px;
+  }
+
+  .scene {
+    position: absolute;
+    inset: 0;
+    padding: 44px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* ---------- SCENE 1: HOOK ---------- */
+  #scene1 {
+    align-items: center;
+    text-align: center;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    color: #6ee7b7;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 26px;
+  }
+  .eyebrow-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 12px #10b981;
+  }
+  .hero-title {
+    font-size: 62px;
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    max-width: 980px;
+    background: linear-gradient(180deg, #ffffff 30%, #94a3b8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 22px;
+  }
+  .hero-title .accent {
+    background: linear-gradient(90deg, #38bdf8 0%, #818cf8 50%, #34d399 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    font-size: 21px;
+    color: #94a3b8;
+    max-width: 780px;
+    line-height: 1.45;
+    margin-bottom: 38px;
+  }
+  .pill-row {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .tool-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border-radius: 14px;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    font-size: 15px;
+    font-weight: 600;
+    color: #e2e8f0;
+  }
+  .pill-badge {
+    width: 10px; height: 10px; border-radius: 3px;
+  }
+
+  /* ---------- SCENE 2: CLAUDE/MCP AGENT ---------- */
+  #scene2 {
+    justify-content: center;
+    align-items: center;
+  }
+  .mac-window {
+    width: 1140px;
+    height: 610px;
+    border-radius: 20px;
+    background: rgba(11, 15, 28, 0.94);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    box-shadow: 0 32px 90px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255,255,255,0.04) inset;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .win-bar {
+    height: 46px;
+    padding: 0 18px;
+    background: rgba(15, 23, 42, 0.9);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .win-dots { display: flex; gap: 8px; }
+  .win-dot { width: 12px; height: 12px; border-radius: 50%; }
+  .win-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #cbd5e1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .live-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    color: #34d399;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .win-body {
+    flex: 1;
+    padding: 22px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .prompt-box {
+    background: rgba(30, 41, 59, 0.55);
+    border: 1px solid rgba(99, 102, 241, 0.35);
+    border-radius: 14px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .prompt-avatar {
+    width: 32px; height: 32px; border-radius: 9px;
+    background: linear-gradient(135deg, #6366f1, #38bdf8);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 14px; color: #fff; flex-shrink: 0;
+  }
+  .prompt-text {
+    font-size: 16px;
+    color: #f1f5f9;
+    font-weight: 500;
+  }
+  .cursor-blink {
+    display: inline-block;
+    width: 2px; height: 18px;
+    background: #38bdf8;
+    vertical-align: middle;
+    margin-left: 3px;
+  }
+
+  .mcp-calls {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .mcp-call {
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .mcp-call.active {
+    border-color: rgba(52, 211, 153, 0.5);
+    background: rgba(16, 185, 129, 0.08);
+  }
+  .mcp-call-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    color: #e2e8f0;
+  }
+  .mcp-status {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.18);
+    color: #34d399;
+    font-weight: 700;
+  }
+  .mcp-call-sub {
+    font-size: 12px;
+    color: #94a3b8;
+  }
+
+  .results-card {
+    flex: 1;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .results-head {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr 1.6fr 0.75fr 1.25fr;
+    padding: 10px 16px;
+    background: rgba(30, 41, 59, 0.75);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #94a3b8;
+  }
+  .results-row {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr 1.6fr 0.75fr 1.25fr;
+    padding: 12px 16px;
+    border-top: 1px solid rgba(148, 163, 184, 0.1);
+    align-items: center;
+    font-size: 13.5px;
+  }
+  .co-name { font-weight: 700; color: #f8fafc; }
+  .co-domain { font-size: 11.5px; color: #64748b; }
+  .tag-blue {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: rgba(56, 189, 248, 0.14);
+    color: #7dd3fc;
+    font-size: 12px;
+    font-weight: 600;
+    width: fit-content;
+  }
+  .tag-green {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: rgba(16, 185, 129, 0.15);
+    color: #6ee7b7;
+    font-size: 12px;
+    font-weight: 700;
+    width: fit-content;
+  }
+  .tag-amber {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: rgba(245, 158, 11, 0.15);
+    color: #fcd34d;
+    font-size: 12px;
+    font-weight: 700;
+    width: fit-content;
+  }
+
+  /* ---------- SCENE 3: ECOM + N8N PIPELINE ---------- */
+  #scene3 {
+    gap: 20px;
+  }
+  .s3-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .s3-title {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+  .s3-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 22px;
+    height: 440px;
+  }
+  .panel {
+    background: rgba(11, 15, 28, 0.92);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 18px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+  .panel-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .store-item {
+    background: rgba(30, 41, 59, 0.5);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .store-meta { display: flex; flex-direction: column; gap: 4px; }
+  .store-name { font-size: 15px; font-weight: 700; color: #f8fafc; }
+  .store-sub { font-size: 12px; color: #94a3b8; }
+  .store-right { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+  .price-val { font-size: 14px; font-weight: 700; color: #34d399; }
+
+  .metrics-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .metric-box {
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-radius: 14px;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .metric-num {
+    font-size: 26px;
+    font-weight: 800;
+    color: #f8fafc;
+    letter-spacing: -0.02em;
+  }
+  .metric-lbl {
+    font-size: 12px;
+    color: #94a3b8;
+    font-weight: 600;
+  }
+
+  /* ---------- SCENE 4: OUTRO CTA ---------- */
+  #scene4 {
+    align-items: center;
+    text-align: center;
+    gap: 22px;
+  }
+  .outro-logo {
+    width: 78px; height: 78px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 55%, #10b981 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px; font-weight: 900; color: #fff;
+    box-shadow: 0 20px 50px rgba(99, 102, 241, 0.45);
+  }
+  .outro-title {
+    font-size: 54px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+  }
+  .outro-badges {
+    display: flex; gap: 14px; justify-content: center;
+  }
+  .outro-badge {
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: rgba(30, 41, 59, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    font-size: 14px;
+    font-weight: 700;
+    color: #e2e8f0;
+  }
+  .url-box {
+    padding: 16px 28px;
+    border-radius: 14px;
+    background: rgba(15, 23, 42, 0.95);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    box-shadow: 0 0 40px rgba(56, 189, 248, 0.18);
+    font-size: 20px;
+    font-weight: 700;
+    color: #7dd3fc;
+  }
+  .outro-sub {
+    font-size: 17px;
+    color: #94a3b8;
+  }
+
+  /* Bottom progress bar */
+  .progress-track {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: rgba(148, 163, 184, 0.12);
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #38bdf8, #818cf8, #10b981);
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="grid-bg" id="gridBg"></div>
+  <div class="orb orb-1" id="orb1"></div>
+  <div class="orb orb-2" id="orb2"></div>
+  <div class="orb orb-3" id="orb3"></div>
+
+  <!-- SCENE 1: HOOK -->
+  <section class="scene" id="scene1">
+    <div class="eyebrow" id="s1Eyebrow">
+      <span class="eyebrow-dot"></span>
+      Open-Source MCP Server &nbsp;·&nbsp; Glama Grade A (4.6 / 5.0)
+    </div>
+    <h1 class="hero-title" id="s1Title">
+      Give Claude &amp; Cursor<br /><span class="accent">Real-Time B2B Intelligence.</span>
+    </h1>
+    <p class="hero-sub" id="s1Sub">
+      4 Pure-HTTP Apify MCP Tools &nbsp;·&nbsp; Zero Headless Browsers &nbsp;·&nbsp; Live Verified MX, ATS Salaries &amp; Store Tech Stacks
+    </p>
+    <div class="pill-row">
+      <div class="tool-pill" id="pill0"><span class="pill-badge" style="background:#f97316"></span>YC Startup Leads</div>
+      <div class="tool-pill" id="pill1"><span class="pill-badge" style="background:#38bdf8"></span>B2B Site &amp; MX Audit</div>
+      <div class="tool-pill" id="pill2"><span class="pill-badge" style="background:#a855f7"></span>ATS Jobs &amp; Salaries</div>
+      <div class="tool-pill" id="pill3"><span class="pill-badge" style="background:#10b981"></span>Shopify &amp; Woo Leads</div>
+    </div>
+  </section>
+
+  <!-- SCENE 2: LIVE CLAUDE/MCP AGENT EXECUTION -->
+  <section class="scene" id="scene2">
+    <div class="mac-window" id="macWin">
+      <div class="win-bar">
+        <div class="win-dots">
+          <span class="win-dot" style="background:#ef4444"></span>
+          <span class="win-dot" style="background:#f59e0b"></span>
+          <span class="win-dot" style="background:#10b981"></span>
+        </div>
+        <div class="win-title">
+          Claude Desktop / Cursor &nbsp;—&nbsp; <span class="mono" style="color:#7dd3fc">apify-b2b-mcp-suite</span>
+        </div>
+        <div class="live-chip">● 4 MCP Tools Connected</div>
+      </div>
+
+      <div class="win-body">
+        <div class="prompt-box">
+          <div class="prompt-avatar">R</div>
+          <div class="prompt-text"><span id="typedPrompt"></span><span class="cursor-blink" id="typeCursor"></span></div>
+        </div>
+
+        <div class="mcp-calls">
+          <div class="mcp-call" id="call0">
+            <div class="mcp-call-top">
+              <span class="mono">yc_startup_leads</span>
+              <span class="mcp-status" id="call0Status">Running…</span>
+            </div>
+            <div class="mcp-call-sub">Fall 2026 AI batch · founder &amp; hiring signals</div>
+          </div>
+          <div class="mcp-call" id="call1">
+            <div class="mcp-call-top">
+              <span class="mono">b2b_site_analyzer</span>
+              <span class="mcp-status" id="call1Status">Queued</span>
+            </div>
+            <div class="mcp-call-sub">DNS MX verify · Google Workspace · tech stack</div>
+          </div>
+          <div class="mcp-call" id="call2">
+            <div class="mcp-call-top">
+              <span class="mono">ats_career_jobs</span>
+              <span class="mcp-status" id="call2Status">Queued</span>
+            </div>
+            <div class="mcp-call-sub">Ashby &amp; Greenhouse direct APIs · pay bands</div>
+          </div>
+        </div>
+
+        <div class="results-card">
+          <div class="results-head">
+            <div>Company / Role</div>
+            <div>Source</div>
+            <div>Verified Contact / Role</div>
+            <div>MX / Remote</div>
+            <div>Hiring / Salary Signal</div>
+          </div>
+          <div class="results-row" id="row0">
+            <div><div class="co-name">GatherHQ</div><div class="co-domain mono">gatherhq.com</div></div>
+            <div><span class="tag-blue">YC Fall 2026</span></div>
+            <div class="mono" style="font-size:12.5px;color:#e2e8f0">support@gatherhq.com</div>
+            <div><span class="tag-green">MX ✓</span></div>
+            <div><span class="tag-amber">Ashby · 6 open roles</span></div>
+          </div>
+          <div class="results-row" id="row1">
+            <div><div class="co-name">Verdun</div><div class="co-domain mono">verdun.ai</div></div>
+            <div><span class="tag-blue">YC Fall 2026</span></div>
+            <div class="mono" style="font-size:12.5px;color:#e2e8f0">support@verdun.ai</div>
+            <div><span class="tag-green">MX ✓</span></div>
+            <div><span class="tag-amber">YC Jobs · 3 open roles</span></div>
+          </div>
+          <div class="results-row" id="row2">
+            <div><div class="co-name">Anthropic</div><div class="co-domain mono">Greenhouse API</div></div>
+            <div><span class="tag-blue">Direct ATS</span></div>
+            <div style="font-size:12.5px;color:#e2e8f0">Head of Strategy &amp; Ops</div>
+            <div><span class="tag-green">Live ✓</span></div>
+            <div><span class="tag-green">$300K – $390K USD</span></div>
+          </div>
+          <div class="results-row" id="row3">
+            <div><div class="co-name">Linear</div><div class="co-domain mono">linear.app</div></div>
+            <div><span class="tag-blue">Ashby + MX</span></div>
+            <div class="mono" style="font-size:12.5px;color:#e2e8f0">hello@linear.app</div>
+            <div><span class="tag-green">MX ✓</span></div>
+            <div><span class="tag-green">$172K – $220K USD</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 3: E-COMMERCE + N8N WORKFLOW -->
+  <section class="scene" id="scene3">
+    <div class="s3-header" id="s3Head">
+      <div class="s3-title">E-Commerce Enrichment + Ready-to-Import <span style="color:#38bdf8">n8n Pipelines</span></div>
+      <div class="live-chip" style="font-size:13px;padding:6px 14px">4 Free n8n JSONs Included</div>
+    </div>
+
+    <div class="s3-grid">
+      <div class="panel" id="s3Left">
+        <div class="panel-title">
+          <span>Shopify &amp; WooCommerce Store Intelligence</span>
+          <span class="mono" style="font-size:12px;color:#6ee7b7">shopify_woocommerce_leads</span>
+        </div>
+
+        <div class="store-item" id="store0">
+          <div class="store-meta">
+            <div class="store-name">Osea Malibu <span style="font-weight:500;color:#64748b">· oseamalibu.com</span></div>
+            <div class="store-sub">Shopify · 6 apps detected (Meta Pixel, Klaviyo, GA4)</div>
+          </div>
+          <div class="store-right">
+            <div class="price-val">$55.79 avg</div>
+            <span class="tag-green">MX ✓ Verified</span>
+          </div>
+        </div>
+
+        <div class="store-item" id="store1">
+          <div class="store-meta">
+            <div class="store-name">Brooklinen <span style="font-weight:500;color:#64748b">· brooklinen.com</span></div>
+            <div class="store-sub">Shopify · 4 apps detected · Live catalog pricing</div>
+          </div>
+          <div class="store-right">
+            <div class="price-val">$102.13 avg</div>
+            <span class="tag-green">MX ✓ Verified</span>
+          </div>
+        </div>
+
+        <div class="store-item" id="store2">
+          <div class="store-meta">
+            <div class="store-name">JOCO Cups USA <span style="font-weight:500;color:#64748b">· jococups.com</span></div>
+            <div class="store-sub">WooCommerce · Meta Pixel, GTM, GA4, Hotjar</div>
+          </div>
+          <div class="store-right">
+            <div class="price-val">$24.31 avg</div>
+            <span class="tag-green">customercare@</span>
+          </div>
+        </div>
+
+        <div class="store-item" id="store3">
+          <div class="store-meta">
+            <div class="store-name">House of Malt <span style="font-weight:500;color:#64748b">· houseofmalt.co.uk</span></div>
+            <div class="store-sub">WooCommerce · GBP Catalog · 20 sampled SKUs</div>
+          </div>
+          <div class="store-right">
+            <div class="price-val">£57.95 avg</div>
+            <span class="tag-green">hello@ ✓</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="s3Right">
+        <div class="panel-title">
+          <span style="white-space:nowrap">Automated n8n Lead Pipeline</span>
+          <span class="mono" style="font-size:12px;color:#7dd3fc;white-space:nowrap">16-Node JSON · Zero Custom Nodes</span>
+        </div>
+        <svg viewBox="0 0 520 340" width="100%" height="340" style="overflow:visible">
+          <defs>
+            <linearGradient id="wireGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#10b981" />
+            </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3.5" result="blur" />
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <!-- Connections -->
+          <path id="wire1" d="M 122 86 C 165 86, 165 86, 200 86" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="2.5" />
+          <path id="wire2" d="M 332 86 C 365 86, 365 86, 396 86" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="2.5" />
+          <path id="wire3" d="M 455 122 C 455 162, 195 152, 195 198" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="2.5" />
+          <path id="wire4" d="M 262 234 C 315 234, 325 204, 368 204" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="2.5" />
+          <path id="wire5" d="M 262 234 C 315 234, 325 278, 368 278" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="2.5" />
+
+          <!-- Animated glowing pulses -->
+          <circle id="pulse1" r="5" fill="#38bdf8" filter="url(#glow)" cx="122" cy="86" />
+          <circle id="pulse2" r="5" fill="#818cf8" filter="url(#glow)" cx="332" cy="86" />
+          <circle id="pulse3" r="5" fill="#34d399" filter="url(#glow)" cx="262" cy="234" />
+          <circle id="pulse4" r="5" fill="#f59e0b" filter="url(#glow)" cx="262" cy="234" />
+
+          <!-- Nodes -->
+          <g transform="translate(8, 52)">
+            <rect width="114" height="68" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+            <text x="57" y="30" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="700">TRIGGER</text>
+            <text x="57" y="49" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">Weekly Cron</text>
+          </g>
+
+          <g transform="translate(200, 52)">
+            <rect width="132" height="68" rx="12" fill="#0f172a" stroke="#818cf8" stroke-width="1.8" />
+            <text x="66" y="30" text-anchor="middle" fill="#a5b4fc" font-size="11" font-weight="700">APIFY HTTP</text>
+            <text x="66" y="49" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">YC + ATS API</text>
+          </g>
+
+          <g transform="translate(396, 52)">
+            <rect width="118" height="68" rx="12" fill="#0f172a" stroke="#34d399" stroke-width="1.5" />
+            <text x="59" y="30" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="700">QUALITY</text>
+            <text x="59" y="49" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">Dedupe + MX</text>
+          </g>
+
+          <g transform="translate(128, 198)">
+            <rect width="134" height="72" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5" />
+            <text x="67" y="31" text-anchor="middle" fill="#fcd34d" font-size="11" font-weight="700">IF ROUTER</text>
+            <text x="67" y="51" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">Score ≥ 80?</text>
+          </g>
+
+          <g transform="translate(368, 170)">
+            <rect width="144" height="64" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.5" />
+            <text x="72" y="27" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="700">CRM SYNC</text>
+            <text x="72" y="46" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">Google Sheets</text>
+          </g>
+
+          <g transform="translate(368, 246)">
+            <rect width="144" height="64" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+            <text x="72" y="27" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="700">OUTREACH</text>
+            <text x="72" y="46" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">Slack + Gmail</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="metrics-strip">
+      <div class="metric-box"><div class="metric-num" id="m0">0</div><div class="metric-lbl">Direct ATS Career Boards</div></div>
+      <div class="metric-box"><div class="metric-num" id="m1">0</div><div class="metric-lbl">Average MCP Tool Latency</div></div>
+      <div class="metric-box"><div class="metric-num" id="m2">0</div><div class="metric-lbl">Glama Quality Grade A</div></div>
+      <div class="metric-box"><div class="metric-num" id="m3">0</div><div class="metric-lbl">Cost per 1,000 Enriched Sites</div></div>
+    </div>
+  </section>
+
+  <!-- SCENE 4: OUTRO CTA -->
+  <section class="scene" id="scene4">
+    <div class="outro-logo" id="oLogo">MCP</div>
+    <h2 class="outro-title" id="oTitle">apify-b2b-mcp-suite</h2>
+    <div class="outro-badges" id="oBadges">
+      <span class="outro-badge" style="border-color:rgba(16,185,129,0.45);color:#6ee7b7">★ Glama TDQS 4.6 / 5.0 (Grade A)</span>
+      <span class="outro-badge" style="border-color:rgba(56,189,248,0.45);color:#7dd3fc">MIT Open Source</span>
+      <span class="outro-badge" style="border-color:rgba(168,85,247,0.45);color:#d8b4fe">4 Live Apify Actors</span>
+    </div>
+    <div class="url-box mono" id="oUrl">github.com/RahimVa1iyev/apify-b2b-mcp-suite</div>
+    <div class="outro-sub" id="oSub">Includes 4 Free n8n Workflow JSONs · Real Sample CSVs · Interactive Web Playground</div>
+  </section>
+
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<script>
+const DURATION = 12.5;
+const FULL_PROMPT = 'Find YC AI startups hiring engineers, verify MX emails, and pull disclosed ATS salaries.';
+
+function clamp(v, a = 0, b = 1) { return Math.max(a, Math.min(b, v)); }
+function prog(t, start, dur) { return clamp((t - start) / dur); }
+function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }
+function easeOutBack(x) {
+  const c1 = 1.45, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+}
+
+function setSceneVis(id, t, inStart, inDur, outStart, outDur) {
+  const el = document.getElementById(id);
+  const aIn = easeOutCubic(prog(t, inStart, inDur));
+  const aOut = outStart != null ? (1 - easeOutCubic(prog(t, outStart, outDur))) : 1;
+  const op = aIn * aOut;
+  el.style.opacity = op.toFixed(4);
+  const dy = (1 - aIn) * 26 - (1 - aOut) * 18;
+  el.style.transform = `translateY(${dy.toFixed(2)}px)`;
+}
+
+function animateItem(id, t, start, dur = 0.45, offsetY = 22) {
+  const el = document.getElementById(id);
+  const p = easeOutCubic(prog(t, start, dur));
+  el.style.opacity = p.toFixed(4);
+  el.style.transform = `translateY(${((1 - p) * offsetY).toFixed(2)}px)`;
+}
+
+function pointOnPath(pathId, frac) {
+  const p = document.getElementById(pathId);
+  const len = p.getTotalLength();
+  return p.getPointAtLength(clamp(frac) * len);
+}
+
+window.renderAt = function renderAt(t) {
+  // Background subtle drift
+  document.getElementById('gridBg').style.transform = `translate(${(t * -6).toFixed(1)}px, ${(t * -4).toFixed(1)}px)`;
+  document.getElementById('orb1').style.transform = `translate(${(Math.sin(t * 0.6) * 26).toFixed(1)}px, ${(Math.cos(t * 0.5) * 18).toFixed(1)}px)`;
+  document.getElementById('orb2').style.transform = `translate(${(Math.cos(t * 0.5) * -28).toFixed(1)}px, ${(Math.sin(t * 0.6) * -18).toFixed(1)}px)`;
+  document.getElementById('progressFill').style.width = `${(clamp(t / DURATION) * 100).toFixed(2)}%`;
+
+  // Scene 1: 0.0 -> 2.6
+  setSceneVis('scene1', t, 0.0, 0.35, 2.25, 0.38);
+  animateItem('s1Eyebrow', t, 0.05, 0.4, 16);
+  animateItem('s1Title', t, 0.15, 0.5, 26);
+  animateItem('s1Sub', t, 0.35, 0.45, 18);
+  for (let i = 0; i < 4; i++) animateItem(`pill${i}`, t, 0.55 + i * 0.1, 0.4, 20);
+
+  // Scene 2: 2.35 -> 6.45
+  setSceneVis('scene2', t, 2.35, 0.42, 6.1, 0.38);
+  const winScale = 0.96 + 0.04 * easeOutCubic(prog(t, 2.35, 0.48));
+  document.getElementById('macWin').style.transform = `scale(${winScale.toFixed(4)})`;
+
+  // Typing prompt 2.55 -> 3.65
+  const typeFrac = prog(t, 2.55, 1.05);
+  const charCount = Math.floor(typeFrac * FULL_PROMPT.length);
+  document.getElementById('typedPrompt').textContent = FULL_PROMPT.slice(0, charCount);
+  document.getElementById('typeCursor').style.opacity = (t < 3.8 && Math.floor(t * 6) % 2 === 0) ? '1' : '0';
+
+  // MCP Tool Calls status choreography
+  const calls = [
+    { id: 'call0', start: 3.45, done: 4.15, textDone: '✓ 4.2s' },
+    { id: 'call1', start: 3.70, done: 4.45, textDone: '✓ 3.8s' },
+    { id: 'call2', start: 3.95, done: 4.70, textDone: '✓ 4.6s' },
+  ];
+  calls.forEach((c) => {
+    animateItem(c.id, t, c.start, 0.32, 14);
+    const card = document.getElementById(c.id);
+    const st = document.getElementById(`${c.id}Status`);
+    if (t >= c.done) {
+      card.classList.add('active');
+      st.textContent = c.textDone;
+      st.style.background = 'rgba(16, 185, 129, 0.22)';
+      st.style.color = '#34d399';
+    } else if (t >= c.start) {
+      card.classList.remove('active');
+      st.textContent = 'Running…';
+      st.style.background = 'rgba(56, 189, 248, 0.2)';
+      st.style.color = '#7dd3fc';
+    }
+  });
+
+  // Rows cascade in 4.25 -> 5.2
+  for (let i = 0; i < 4; i++) {
+    animateItem(`row${i}`, t, 4.25 + i * 0.22, 0.36, 14);
+  }
+
+  // Scene 3: 6.2 -> 9.8
+  setSceneVis('scene3', t, 6.2, 0.42, 9.45, 0.38);
+  animateItem('s3Head', t, 6.25, 0.35, 16);
+  animateItem('s3Left', t, 6.35, 0.42, 20);
+  animateItem('s3Right', t, 6.48, 0.42, 20);
+  for (let i = 0; i < 4; i++) animateItem(`store${i}`, t, 6.6 + i * 0.16, 0.35, 14);
+
+  // Glowing packets travelling along n8n wires
+  const p1 = pointOnPath('wire1', ((t - 6.4) * 0.9) % 1);
+  const p2 = pointOnPath('wire2', ((t - 6.75) * 0.9 + 10) % 1);
+  const p3 = pointOnPath('wire4', ((t - 6.9) * 0.85 + 10) % 1);
+  const p4 = pointOnPath('wire5', ((t - 7.1) * 0.85 + 10) % 1);
+  document.getElementById('pulse1').setAttribute('cx', p1.x);
+  document.getElementById('pulse1').setAttribute('cy', p1.y);
+  document.getElementById('pulse2').setAttribute('cx', p2.x);
+  document.getElementById('pulse2').setAttribute('cy', p2.y);
+  document.getElementById('pulse3').setAttribute('cx', p3.x);
+  document.getElementById('pulse3').setAttribute('cy', p3.y);
+  document.getElementById('pulse4').setAttribute('cx', p4.x);
+  document.getElementById('pulse4').setAttribute('cy', p4.y);
+
+  // Metric counter roll-up
+  const mp = easeOutCubic(prog(t, 6.75, 1.1));
+  document.getElementById('m0').textContent = `${Math.round(372 * mp)}+`;
+  document.getElementById('m1').textContent = `<${Math.max(1, Math.round(10 * mp))}s`;
+  document.getElementById('m2').textContent = `${(4.6 * mp).toFixed(1)} / 5`;
+  document.getElementById('m3').textContent = `$${(1.5 * mp).toFixed(2)}`;
+
+  // Scene 4: 9.6 -> 12.5
+  setSceneVis('scene4', t, 9.6, 0.45, null, null);
+  const logoScale = easeOutBack(prog(t, 9.65, 0.55));
+  document.getElementById('oLogo').style.transform = `scale(${logoScale.toFixed(4)})`;
+  animateItem('oTitle', t, 9.8, 0.42, 18);
+  animateItem('oBadges', t, 10.0, 0.42, 16);
+  animateItem('oUrl', t, 10.2, 0.42, 16);
+  animateItem('oSub', t, 10.4, 0.42, 14);
+};
+
+window.renderAt(0);
+</script>
+</body>
+</html>
